@@ -9,7 +9,9 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as ZustandRouteImport } from './routes/zustand'
 import { Route as SigninRouteImport } from './routes/signin'
+import { Route as SandboxRouteImport } from './routes/sandbox'
 import { Route as HubIdRouteImport } from './routes/$hubId'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ApiHubsRouteImport } from './routes/api/hubs'
@@ -17,9 +19,19 @@ import { Route as HubIdProfileRouteImport } from './routes/$hubId.profile'
 import { Route as HubIdEntryRouteImport } from './routes/$hubId.entry'
 import { Route as HubIdAudioRouteImport } from './routes/$hubId.audio'
 
+const ZustandRoute = ZustandRouteImport.update({
+  id: '/zustand',
+  path: '/zustand',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SigninRoute = SigninRouteImport.update({
   id: '/signin',
   path: '/signin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SandboxRoute = SandboxRouteImport.update({
+  id: '/sandbox',
+  path: '/sandbox',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HubIdRoute = HubIdRouteImport.update({
@@ -56,7 +68,9 @@ const HubIdAudioRoute = HubIdAudioRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$hubId': typeof HubIdRouteWithChildren
+  '/sandbox': typeof SandboxRoute
   '/signin': typeof SigninRoute
+  '/zustand': typeof ZustandRoute
   '/$hubId/audio': typeof HubIdAudioRoute
   '/$hubId/entry': typeof HubIdEntryRoute
   '/$hubId/profile': typeof HubIdProfileRoute
@@ -65,7 +79,9 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$hubId': typeof HubIdRouteWithChildren
+  '/sandbox': typeof SandboxRoute
   '/signin': typeof SigninRoute
+  '/zustand': typeof ZustandRoute
   '/$hubId/audio': typeof HubIdAudioRoute
   '/$hubId/entry': typeof HubIdEntryRoute
   '/$hubId/profile': typeof HubIdProfileRoute
@@ -75,7 +91,9 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$hubId': typeof HubIdRouteWithChildren
+  '/sandbox': typeof SandboxRoute
   '/signin': typeof SigninRoute
+  '/zustand': typeof ZustandRoute
   '/$hubId/audio': typeof HubIdAudioRoute
   '/$hubId/entry': typeof HubIdEntryRoute
   '/$hubId/profile': typeof HubIdProfileRoute
@@ -86,7 +104,9 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/$hubId'
+    | '/sandbox'
     | '/signin'
+    | '/zustand'
     | '/$hubId/audio'
     | '/$hubId/entry'
     | '/$hubId/profile'
@@ -95,7 +115,9 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/$hubId'
+    | '/sandbox'
     | '/signin'
+    | '/zustand'
     | '/$hubId/audio'
     | '/$hubId/entry'
     | '/$hubId/profile'
@@ -104,7 +126,9 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/$hubId'
+    | '/sandbox'
     | '/signin'
+    | '/zustand'
     | '/$hubId/audio'
     | '/$hubId/entry'
     | '/$hubId/profile'
@@ -114,17 +138,33 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   HubIdRoute: typeof HubIdRouteWithChildren
+  SandboxRoute: typeof SandboxRoute
   SigninRoute: typeof SigninRoute
+  ZustandRoute: typeof ZustandRoute
   ApiHubsRoute: typeof ApiHubsRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/zustand': {
+      id: '/zustand'
+      path: '/zustand'
+      fullPath: '/zustand'
+      preLoaderRoute: typeof ZustandRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/signin': {
       id: '/signin'
       path: '/signin'
       fullPath: '/signin'
       preLoaderRoute: typeof SigninRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sandbox': {
+      id: '/sandbox'
+      path: '/sandbox'
+      fullPath: '/sandbox'
+      preLoaderRoute: typeof SandboxRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/$hubId': {
@@ -189,7 +229,9 @@ const HubIdRouteWithChildren = HubIdRoute._addFileChildren(HubIdRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   HubIdRoute: HubIdRouteWithChildren,
+  SandboxRoute: SandboxRoute,
   SigninRoute: SigninRoute,
+  ZustandRoute: ZustandRoute,
   ApiHubsRoute: ApiHubsRoute,
 }
 export const routeTree = rootRouteImport

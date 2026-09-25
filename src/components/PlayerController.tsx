@@ -404,13 +404,6 @@ export default function PlayerController({
     childMatch(avatarRig.current, avatarPOV.current, newPOV);
 
     relativeMotion.copy(nextRelativeMotion);
-
-    if (!room) return;
-    room.send('playerMove', {
-      x: avatarRig.current.position.x,
-      y: avatarRig.current.position.y,
-      z: avatarRig.current.position.z,
-    });
   });
 
   // CameraLook

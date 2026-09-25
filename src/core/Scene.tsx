@@ -53,6 +53,7 @@ export default function Scene({ children, src }: SceneProps) {
   pathfinder.setZoneData('character', Pathfinding.createZone(geometry));
 
   const { room } = useRoom();
+  console.log('Room re-render');
   const me = useRef<string>(null);
   const remotePlayers: string[] = [];
 
