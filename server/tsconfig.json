@@ -1,10 +1,10 @@
 {
   "compilerOptions": {
     "outDir": "build",
-    "target": "es2022",
+    "target": "esnext",
     "jsx": "react-jsx",
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
     "strict": true,
     "allowJs": true,
     "strictNullChecks": false,
@@ -15,7 +15,10 @@
     "useDefineForClassFields": false,
   },
   "include": [
-    "src",
-    "test"
+    "**/*.ts",
+    "**/*.tsx",
+    "eslint.config.js",
+    "prettier.config.js",
+    "vite.config.js"
   ]
 }

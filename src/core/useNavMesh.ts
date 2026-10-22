@@ -1,20 +1,26 @@
+import { useThree } from '@react-three/fiber';
 import {
   generateSoloNavMesh,
+  generateTiledNavMesh,
   type SoloNavMeshInput,
   type SoloNavMeshOptions,
   type SoloNavMeshResult,
+  type TiledNavMeshOptions,
+  type TiledNavMeshResult,
 } from 'navcat/blocks';
 import {
   createNavMeshHelper,
   getPositionsAndIndices,
   type DebugObject,
+  createHeightfieldHelper,
 } from 'navcat/three';
 import { useEffect, useState } from 'react';
 import { Mesh, type Object3D } from 'three';
 
-export function useNavMesh(scene: Object3D | null) {
+export function useNavMesh() {
+  const { scene } = useThree();
   const [navMesh, setNavMesh] = useState<{
-    navMesh: SoloNavMeshResult;
+    navMesh: TiledNavMeshResult;
     helper: DebugObject;
   }>();
   useEffect(() => {
@@ -35,7 +41,9 @@ export function useNavMesh(scene: Object3D | null) {
 
     // generation options
     const cellSize = 0.45;
-    const cellHeight = 0.8;
+    const cellHeight = 0.2;
+    const tileSizeVoxels = 32;
+    const tileSizeWorld = tileSizeVoxels * cellSize;
 
     const walkableRadiusWorld = 0.3;
     const walkableRadiusVoxels = Math.ceil(walkableRadiusWorld / cellSize);
@@ -43,9 +51,9 @@ export function useNavMesh(scene: Object3D | null) {
     const walkableClimbVoxels = Math.ceil(walkableClimbWorld / cellHeight);
     const walkableHeightWorld = 2;
     const walkableHeightVoxels = Math.ceil(walkableHeightWorld / cellHeight);
-    const walkableSlopeAngleDegrees = 45;
+    const walkableSlopeAngleDegrees = 50;
 
-    const borderSize = 0;
+    const borderSize = 4;
     const minRegionArea = 8;
     const mergeRegionArea = 20;
 
@@ -63,7 +71,9 @@ export function useNavMesh(scene: Object3D | null) {
     const detailSampleMaxErrorVoxels = 1;
     const detailSampleMaxError = cellHeight * detailSampleMaxErrorVoxels;
 
-    const options: SoloNavMeshOptions = {
+    const options: TiledNavMeshOptions = {
+      tileSizeVoxels,
+      tileSizeWorld,
       cellSize,
       cellHeight,
       walkableRadiusWorld,
@@ -84,8 +94,12 @@ export function useNavMesh(scene: Object3D | null) {
     };
 
     // generate a navmesh
-    const result = generateSoloNavMesh(input, options);
+    const result = generateTiledNavMesh(input, options);
     const helper = createNavMeshHelper(result.navMesh);
+    // result.intermediates.heightfield.forEach((heightfield) => {
+    //   const hfHelper = createHeightfieldHelper(heightfield);
+    //   helper.object.add(hfHelper.object);
+    // });
     setNavMesh({
       navMesh: result,
       helper,

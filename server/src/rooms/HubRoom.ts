@@ -1,36 +1,159 @@
 import { Room, Client, CloseCode } from 'colyseus';
 import { HubRoomState, Player } from './schema/HubRoomState.js';
+import { AvatarInput } from '../AvatarInput.js';
+import { StepContext } from 'colyseus';
+import { applyInput } from '../shared/sim.js';
+import Rapier, { ColliderDesc } from '@dimforge/rapier3d-compat';
+import { DEG2RAD } from 'three/src/math/MathUtils.js';
+import { Euler, Matrix4, Mesh, Quaternion, Vector3 } from 'three';
+import {
+  DRACOLoader,
+  FileLoader,
+  GLTFExporter,
+  GLTFLoader,
+  ImageLoader,
+  loadGltf,
+  TextureLoader,
+} from 'node-three-gltf';
 
 interface HubMetadata {}
 
 interface HubClient extends Client {
-  messages: {
-    playerMove: string;
-  };
+  messages: {};
 }
+
+export const TickRate = 30;
+export const PlayerRadius = 0.5;
+export const PlayerHeight = 1;
+export const CharacterShapeOffset = 0.5;
+export const MaxStepHeight = 0.5;
+export const MinStepWidth = 0.2;
+export const MaxSlopeClimb = 45;
+export const MinSlopeSlide = 15;
+export const IncludeDynamic = true;
+export const SnapToGroundDist = 0.5;
+export const ApplyDynamicImpulse = true;
+
+const loader = new GLTFLoader();
+const dracoLoader = new DRACOLoader();
+loader.setDRACOLoader(dracoLoader);
 
 export class HubsRoom extends Room<{
   state: HubRoomState;
   metadata: HubMetadata;
   client: HubClient;
+  input: AvatarInput;
 }> {
   maxClients = 4;
   state = new HubRoomState();
+  private world!: Rapier.World;
+  private bodies: Map<string, Rapier.RigidBody> = new Map();
+  private colliders: Map<string, Rapier.Collider> = new Map();
+  private sceneColliders: Rapier.Collider[] = [];
+  private sceneRigidBodies: Rapier.RigidBody[] = [];
+  private controllers: Map<string, Rapier.KinematicCharacterController> =
+    new Map();
 
-  messages = {
-    playerMove: (client: Client, message: any) => {
-      // console.log(client.sessionId, 'sent a message:', message);
-      const player = this.state.players.get(client.sessionId);
-      player.x = message.x;
-      player.y = message.y;
-      player.z = message.z;
+  inputs = this.defineInput(AvatarInput, {
+    bufferMaxSize: 64,
+    sanitize: {
+      angle: [0, Math.PI * 2],
+      forward: [false, true],
     },
-  };
+  });
 
-  onCreate(options: any) {
-    /**
-     * Called when a new room is created.
-     */
+  rewind = this.allowRewindState({ maxRewindMs: 500 });
+
+  messages = {};
+
+  async onCreate(options: any) {
+    console.log('attmpted creation');
+    await Rapier.init();
+    this.world = new Rapier.World({ x: 0, y: -9.81, z: 0 });
+    this.world.timestep = 1 / TickRate;
+    this.rewind.attachAll(this.state.players, {
+      fields: ['x', 'y', 'z', 'vx', 'vy', 'vz'],
+    });
+    this.setFixedTimestep((ctx) => this.step(ctx), TickRate);
+    this.loadScene('http://localhost:3000/ChaoSkyless.glb');
+  }
+
+  async loadScene(src: string) {
+    const mat = new Matrix4();
+    const pos = new Vector3();
+    const rot = new Quaternion();
+    const scale = new Vector3();
+    const worldScale = new Vector3();
+
+    // Load model, prepare scene root
+    const gltf = await loader.loadAsync(src);
+    const root = gltf.scene.children[0] as Mesh;
+    const invertedParentMatrixWorld = root.matrixWorld.clone().invert();
+    root.getWorldScale(worldScale);
+
+    // Create scene rigidBody
+    const rb = this.world.createRigidBody(Rapier.RigidBodyDesc.fixed());
+    this.sceneRigidBodies.push(rb);
+
+    // Traverse and add Child meshes as Trimesh colliders
+    root.traverseVisible((obj) => {
+      if (!(obj instanceof Mesh)) return;
+
+      // const worldScale = obj.getWorldScale(scale);
+      obj.updateMatrixWorld(true);
+      mat
+        .copy(obj.matrixWorld)
+        .premultiply(invertedParentMatrixWorld)
+        .decompose(pos, rot, scale);
+
+      const clonedGeo = obj.geometry.index
+        ? obj.geometry.clone()
+        : mergeVertices(obj.geometry);
+
+      const verts = clonedGeo.attributes.position.array as Float32Array;
+      const index = clonedGeo.index?.array as Uint32Array;
+
+      // scale verts
+      for (let i = 0; i < verts.length / 3; i++) {
+        verts[i * 3] *= scale.x;
+        verts[i * 3 + 1] *= scale.y;
+        verts[i * 3 + 2] *= scale.z;
+      }
+
+      const desc = ColliderDesc['trimesh'](verts, index);
+      const collider = this.world.createCollider(desc, rb);
+
+      // set starting info
+      collider.setTranslationWrtParent({
+        x: pos.x * worldScale.x,
+        y: pos.y * worldScale.y,
+        z: pos.z * worldScale.z,
+      });
+      collider.setRotationWrtParent({ w: rot.w, x: rot.x, y: rot.y, z: rot.z });
+      collider.setTranslationWrtParent({ x: 0, y: -10, z: 0 });
+      this.sceneColliders.push(collider);
+    });
+  }
+
+  // CHECK: POSITION VALUES ARE DEAD WRONG!
+  step(ctx: StepContext) {
+    for (const [sid, player] of this.state.players) {
+      const rb = this.bodies.get(sid);
+      const kc = this.controllers.get(sid);
+      const cmd = this.inputs.get(sid).next();
+      const avatarPose = this.state.players.get(sid);
+      if (cmd && kc && avatarPose) applyInput(avatarPose, rb, kc, cmd, ctx.dt);
+    }
+    this.world.step();
+
+    for (const [sid, player] of this.state.players) {
+      const kc = this.controllers.get(sid);
+      player.grounded = kc.computedGrounded();
+      if (player.grounded && player.vy < 0) {
+        player.vy = -0.001;
+        player.jumping = false;
+      }
+    }
   }
 
   onJoin(client: Client, options: any) {
@@ -40,6 +163,39 @@ export class HubsRoom extends Room<{
     console.log(client.sessionId, 'joined!');
     this.state.players.set(client.sessionId, new Player());
     this.state.playerIds.push(client.sessionId);
+
+    const rb = this.createPlayer(client.sessionId);
+    this.bodies.set(client.sessionId, rb);
+    const controller = this.createController(client.sessionId);
+    this.controllers.set(client.sessionId, controller);
+  }
+
+  createController(sid: string) {
+    const controller =
+      this.world.createCharacterController(CharacterShapeOffset);
+    controller.enableAutostep(MaxStepHeight, MinStepWidth, IncludeDynamic);
+    controller.enableSnapToGround(SnapToGroundDist);
+    controller.setApplyImpulsesToDynamicBodies(ApplyDynamicImpulse);
+    controller.setSlideEnabled(true);
+    controller.setMaxSlopeClimbAngle(DEG2RAD * MaxSlopeClimb);
+    controller.setMinSlopeSlideAngle(DEG2RAD * MinSlopeSlide);
+    return controller;
+  }
+
+  createPlayer(sid: string) {
+    const bodyDesc = Rapier.RigidBodyDesc.kinematicPositionBased()
+      .setTranslation(0, 0, 0)
+      .enabledRotations(false, false, false);
+
+    const rb = this.world.createRigidBody(bodyDesc);
+    const colliderDesc = Rapier.ColliderDesc.capsule(
+      PlayerHeight,
+      PlayerRadius,
+    );
+
+    const collider = this.world.createCollider(colliderDesc, rb);
+    this.colliders.set(sid, collider);
+    return rb;
   }
 
   onLeave(client: Client, code: CloseCode) {
@@ -47,7 +203,27 @@ export class HubsRoom extends Room<{
      * Called when a client leaves the room.
      */
     console.log(client.sessionId, 'left!', code);
+
+    const collider = this.colliders.get(client.sessionId);
+
+    if (collider) {
+      this.world.removeCollider(collider, false);
+      this.colliders.delete(client.sessionId);
+    }
+
+    const controller = this.controllers.get(client.sessionId);
+    if (controller) {
+      this.world.removeCharacterController(controller);
+      this.controllers.delete(client.sessionId);
+    }
     this.state.players.delete(client.sessionId);
+
+    const rb = this.bodies.get(client.sessionId);
+    if (rb) {
+      this.world.removeRigidBody(rb);
+      this.bodies.delete(client.sessionId);
+    }
+
     const index = this.state.playerIds.indexOf(client.sessionId);
     if (index > -1) this.state.playerIds.splice(index, 1);
   }
@@ -57,5 +233,11 @@ export class HubsRoom extends Room<{
      * Called when the room is disposed.
      */
     console.log('room', this.roomId, 'disposing...');
+    this.sceneColliders.forEach((collider) => {
+      if (this.world.getCollider(collider.handle)) {
+        this.world.removeCollider(collider, false);
+      }
+    });
+    this.sceneColliders.length = 0;
   }
 }

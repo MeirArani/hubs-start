@@ -25,7 +25,7 @@
   },
   "dependencies": {
     "@colyseus/react": "^0.18.2",
-    "@colyseus/sdk": "^0.18.2",
+    "@colyseus/sdk": "^0.18.5",
     "@dimforge/rapier3d-deterministic": "^0.20.0",
     "@fontsource/dejavu-mono": "^5.2.5",
     "@fontsource/poppins": "^5.2.7",

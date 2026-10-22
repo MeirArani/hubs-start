@@ -14,11 +14,12 @@ import {
   Raycaster,
   TextureLoader,
   TorusGeometry,
-  Vector2,
   Vector3,
 } from 'three';
-import { SceneContext } from '#/core/Scene';
 import { RayCurve } from '#/utils/RayCurve';
+import { RapierRigidBody, useRapier, vec3 } from '@react-three/rapier';
+import { SandboxContext } from '#/routes/sandbox';
+import { useNavMesh } from '#/core/useNavMesh';
 
 extend({ RayCurve });
 
@@ -77,8 +78,8 @@ function checkLineIntersection(
   return false;
 }
 
-const MissOpacity = 0.1;
-const HitOpacity = 0.3;
+const MissOpacity = 0.5;
+const HitOpacity = 1;
 const MissColor = new Color(0xff0000);
 const HitColor = new Color(0x99ff99);
 const Forward = new Vector3(0, 0, -1);
@@ -96,8 +97,10 @@ export interface TeleporterProps {
   playerScale?: number;
   numRayCurvePoints?: number;
   teleporting?: RefObject<boolean>;
+  rigidBody: RefObject<RapierRigidBody>;
 }
 
+const pw = new Vector3();
 export default function Teleporter({
   teleporting = false,
   color = new Color('#99ff99'),
@@ -106,6 +109,7 @@ export default function Teleporter({
   height = 0.3,
   playerScale = 1,
   numRayCurvePoints = 20,
+  rigidBody,
   teleportTo,
 }: TeleporterProps) {
   const mainRef = useRef<Object3D>(null);
@@ -114,7 +118,13 @@ export default function Teleporter({
   const outerTorusRef = useRef<Mesh<TorusGeometry, MeshBasicMaterial>>(null);
   const torusRef = useRef<Mesh<TorusGeometry, MeshBasicMaterial>>(null);
   const cylinderRef = useRef<Mesh<CylinderGeometry, MeshBasicMaterial>>(null);
+  const { world, rapier } = useRapier();
+  const { scene } = useThree();
+  const sandbox = useContext(SandboxContext);
+  console.log(sandbox.navMesh);
+  const [navMesh, helper] = useNavMesh();
 
+  console.log(helper);
   const teleportingSound = useRef(null);
   let timeTeleporting = 0;
   const parabola = Array.from(
@@ -127,9 +137,6 @@ export default function Teleporter({
   const speed = 12;
   const raycaster = new Raycaster();
   const hitPoint = new Vector3();
-
-  const scene = useContext(SceneContext);
-  const state = useThree();
 
   useEffect(() => {
     if (!rayCurveRef.current) return;
@@ -154,38 +161,37 @@ export default function Teleporter({
     if (!hitEntityRef.current) return;
     if (!outerTorusRef.current) return;
     if (!torusRef.current) return;
-
+    if (!rigidBody.current) return;
     timeTeleporting += delta;
     mainRef.current.updateMatrixWorld();
     mainRef.current.matrixWorld.decompose(p0, q, vecHelper);
+
     direction.copy(Forward).applyQuaternion(q).normalize();
     rayCurveRef.current.setDirection(direction);
-    // CHECK: That UpdateMatricies function
     mainRef.current.updateMatrixWorld(true);
     v0.copy(direction).multiplyScalar(speed * Math.sqrt(playerScale));
+
+    hit = false;
 
     let collidedIndex = numRayCurvePoints - 1;
     hit = false;
     parabola[0].copy(p0);
     const timeSegment = 1 / (numRayCurvePoints - 1);
-    const navMesh = scene.nav?.mesh;
     for (let i = 1; i < numRayCurvePoints; i++) {
       const t = i * timeSegment;
       parabolicCurve(p0, v0, t, vecHelper);
       parabola[i].copy(vecHelper);
-      if (navMesh) {
-        const visible = navMesh.visible;
-        navMesh.visible = true;
+
+      if (helper?.object) {
         const result = checkLineIntersection(
           parabola[i - 1],
           parabola[i],
-          navMesh,
+          helper.object.children[0],
           raycaster,
           LandingNormal,
           MaxLandingAngle,
           hitPoint,
         );
-        navMesh.visible = visible;
         if (result) {
           hit = true;
           collidedIndex = i;
@@ -193,6 +199,7 @@ export default function Teleporter({
         }
       }
     }
+
     const percentToDraw =
       timeTeleporting > DrawTime ? 1 : timeTeleporting / DrawTime;
     const percentRaycasted = collidedIndex / (numRayCurvePoints - 1);
@@ -208,6 +215,7 @@ export default function Teleporter({
       hit && timeTeleporting >= DrawTime ? HitOpacity : MissOpacity;
     rayCurveRef.current.material.color.set(color);
     rayCurveRef.current.material.opacity = opacity;
+
     hitEntityRef.current.visible = hit ? true : false;
 
     if (!hit) return;
@@ -226,16 +234,16 @@ export default function Teleporter({
   });
 
   return (
-    <>
-      <object3D ref={mainRef} position={[0.15, 0, 0]} />
+    <group ref={mainRef} position-x={0.15}>
       <rayCurve
         args={[numRayCurvePoints, 0.025]}
         ref={rayCurveRef}
         attach={(_parent, self) => {
-          state.scene.add(self);
-          return () => state.scene.remove(self);
+          scene?.add(self);
+          return () => scene?.remove(self);
         }}
       />
+
       <HitEntity
         color={color}
         height={height}
@@ -246,7 +254,7 @@ export default function Teleporter({
         torusRef={torusRef}
         cylinderRef={cylinderRef}
       />
-    </>
+    </group>
   );
 }
 

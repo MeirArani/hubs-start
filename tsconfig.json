@@ -17,7 +17,7 @@
     },
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "typeRoots": ["./src/types", "./node_modules"],
-     "types": ["vite/client", "three", "types-aframe-react"],
+     "types": ["vite/client", "three", "types-aframe-react", "@react-three/rapier"],
 
     /* Bundler mode */
     "moduleResolution": "bundler",

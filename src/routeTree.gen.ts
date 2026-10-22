@@ -11,7 +11,9 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as ZustandRouteImport } from './routes/zustand'
 import { Route as SigninRouteImport } from './routes/signin'
+import { Route as ScratchRouteImport } from './routes/scratch'
 import { Route as SandboxRouteImport } from './routes/sandbox'
+import { Route as ControllerRouteImport } from './routes/controller'
 import { Route as HubIdRouteImport } from './routes/$hubId'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ApiHubsRouteImport } from './routes/api/hubs'
@@ -29,9 +31,19 @@ const SigninRoute = SigninRouteImport.update({
   path: '/signin',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ScratchRoute = ScratchRouteImport.update({
+  id: '/scratch',
+  path: '/scratch',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SandboxRoute = SandboxRouteImport.update({
   id: '/sandbox',
   path: '/sandbox',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ControllerRoute = ControllerRouteImport.update({
+  id: '/controller',
+  path: '/controller',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HubIdRoute = HubIdRouteImport.update({
@@ -68,7 +80,9 @@ const HubIdAudioRoute = HubIdAudioRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$hubId': typeof HubIdRouteWithChildren
+  '/controller': typeof ControllerRoute
   '/sandbox': typeof SandboxRoute
+  '/scratch': typeof ScratchRoute
   '/signin': typeof SigninRoute
   '/zustand': typeof ZustandRoute
   '/$hubId/audio': typeof HubIdAudioRoute
@@ -79,7 +93,9 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$hubId': typeof HubIdRouteWithChildren
+  '/controller': typeof ControllerRoute
   '/sandbox': typeof SandboxRoute
+  '/scratch': typeof ScratchRoute
   '/signin': typeof SigninRoute
   '/zustand': typeof ZustandRoute
   '/$hubId/audio': typeof HubIdAudioRoute
@@ -91,7 +107,9 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$hubId': typeof HubIdRouteWithChildren
+  '/controller': typeof ControllerRoute
   '/sandbox': typeof SandboxRoute
+  '/scratch': typeof ScratchRoute
   '/signin': typeof SigninRoute
   '/zustand': typeof ZustandRoute
   '/$hubId/audio': typeof HubIdAudioRoute
@@ -104,7 +122,9 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/$hubId'
+    | '/controller'
     | '/sandbox'
+    | '/scratch'
     | '/signin'
     | '/zustand'
     | '/$hubId/audio'
@@ -115,7 +135,9 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/$hubId'
+    | '/controller'
     | '/sandbox'
+    | '/scratch'
     | '/signin'
     | '/zustand'
     | '/$hubId/audio'
@@ -126,7 +148,9 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/$hubId'
+    | '/controller'
     | '/sandbox'
+    | '/scratch'
     | '/signin'
     | '/zustand'
     | '/$hubId/audio'
@@ -138,7 +162,9 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   HubIdRoute: typeof HubIdRouteWithChildren
+  ControllerRoute: typeof ControllerRoute
   SandboxRoute: typeof SandboxRoute
+  ScratchRoute: typeof ScratchRoute
   SigninRoute: typeof SigninRoute
   ZustandRoute: typeof ZustandRoute
   ApiHubsRoute: typeof ApiHubsRoute
@@ -160,11 +186,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SigninRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/scratch': {
+      id: '/scratch'
+      path: '/scratch'
+      fullPath: '/scratch'
+      preLoaderRoute: typeof ScratchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sandbox': {
       id: '/sandbox'
       path: '/sandbox'
       fullPath: '/sandbox'
       preLoaderRoute: typeof SandboxRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/controller': {
+      id: '/controller'
+      path: '/controller'
+      fullPath: '/controller'
+      preLoaderRoute: typeof ControllerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/$hubId': {
@@ -229,7 +269,9 @@ const HubIdRouteWithChildren = HubIdRoute._addFileChildren(HubIdRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   HubIdRoute: HubIdRouteWithChildren,
+  ControllerRoute: ControllerRoute,
   SandboxRoute: SandboxRoute,
+  ScratchRoute: ScratchRoute,
   SigninRoute: SigninRoute,
   ZustandRoute: ZustandRoute,
   ApiHubsRoute: ApiHubsRoute,

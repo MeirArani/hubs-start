@@ -309,10 +309,10 @@
   resolved "https://registry.yarnpkg.com/@colyseus/schema/-/schema-5.0.34.tgz#8eedf8f3040570bf1057940d790c89ff2846bbe7"
   integrity sha512-66YPLYAl7l+ezlymFtvYtfEpQasRUd+TjAprEph1ieDWC/FHolAnFsYhL4yESZf4r5qMIkaGTz+4Zz1Ex0LB4A==
 
-"@colyseus/sdk@^0.18.2":
-  version "0.18.4"
-  resolved "https://registry.yarnpkg.com/@colyseus/sdk/-/sdk-0.18.4.tgz#ebf7cfb1e624d6e5bc5720bdf48f05740cef623d"
-  integrity sha512-abCF8The7tACU5IM3yNKDnLfhqZQRBgw00OXxSHS0LuXfHJWFSc8mpDUJ40e0TEQPFPpKsZKzT+cnd5jQCQXvA==
+"@colyseus/sdk@^0.18.5":
+  version "0.18.5"
+  resolved "https://registry.yarnpkg.com/@colyseus/sdk/-/sdk-0.18.5.tgz#16d46cd9a106c1988dc2db5489031a3574ec9039"
+  integrity sha512-wHlUCq+oPeiI74mNM5p6yr8WE5EBJXwNxVIPnov7D8+Q/F6p7dyjWec3PfKOSv9or3uP5OjsCYKPwlC2hkxlHQ==
   dependencies:
     "@colyseus/better-call" "^1.3.1"
     "@colyseus/schema" "^5.0.8"

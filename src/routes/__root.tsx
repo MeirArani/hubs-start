@@ -6,6 +6,7 @@ import { config } from '@fortawesome/fontawesome-svg-core';
 config.autoAddCss = false;
 import faCSS from '@fortawesome/fontawesome-svg-core/styles.css?url';
 import appCss from '#/styles/styles.css?url';
+import '@colyseus/sdk';
 
 export const Route = createRootRoute({
   head: () => ({

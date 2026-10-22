@@ -32,7 +32,11 @@
   "dependencies": {
     "@colyseus/schema": "^5.0.14",
     "@colyseus/tools": "^0.18.1",
+    "@dimforge/rapier3d-compat": "^0.21.0",
+    "@dimforge/rapier3d-deterministic": "^0.21.0",
+    "@react-three/rapier": "^2.2.0",
     "colyseus": "^0.18.2",
-    "express": "^5.2.1"
+    "express": "^5.2.1",
+    "node-three-gltf": "^2.1.0"
   }
 }
