@@ -1,8 +1,6 @@
 import { createContext, useCallback, useEffect, useRef, useState } from 'react';
 import type { Dispatch, ReactNode, SetStateAction } from 'react';
 import { useRole } from './hooks/useRole';
-import useSocket from '#/hooks/useSocket';
-import { isReadableMessage } from '../../../socket-types';
 import type { MessageEventServer } from '../../../socket-types';
 import { useRoom, useRoomState } from '#/core/colyseus';
 

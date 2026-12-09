@@ -24,8 +24,6 @@ import {
   useInput,
   usePredict,
   usePredictLoop,
-  useReconciler,
-  useRoom,
 } from '#/routes/sandbox';
 import { applyInput } from '../../server/src/shared/sim';
 import type { AvatarCommand } from '../../server/src/shared/sim';

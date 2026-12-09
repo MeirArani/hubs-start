@@ -36,7 +36,7 @@ import { PerspectiveCamera, Sphere } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
 import Teleporter, { HitEntity } from './Teleporter';
 import { RayCurve } from '#/utils/RayCurve';
-import { isMobile } from '#/utils/is-mobile.client';
+import { isMobile } from '#/utils/is-mobile';
 import type { WaypointData } from './Waypoint';
 import { useRoom, useRoomMessage } from '#/routes/$hubId';
 import type { Player } from '../../server/src/rooms/schema/HubRoomState';

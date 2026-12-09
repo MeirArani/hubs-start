@@ -1,6 +1,6 @@
 import { store } from '#/store/Store';
 import { createClientOnlyFn, createIsomorphicFn } from '@tanstack/react-start';
-import { isIOS } from './is-mobile.client';
+import { isIOS } from './is-mobile';
 
 const isNaturalOrientation = createIsomorphicFn()
   .client(() => {

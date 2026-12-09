@@ -11,8 +11,6 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as HubIdRouteImport } from './routes/$hubId'
-import { Route as ChatRouteImport } from './routes/chat'
-import { Route as ControllerRouteImport } from './routes/controller'
 import { Route as SandboxRouteImport } from './routes/sandbox'
 import { Route as SigninRouteImport } from './routes/signin'
 import { Route as VoiceRouteImport } from './routes/voice'
@@ -33,16 +31,6 @@ const IndexRoute = IndexRouteImport.update({
 const HubIdRoute = HubIdRouteImport.update({
   id: '/$hubId',
   path: '/$hubId',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ChatRoute = ChatRouteImport.update({
-  id: '/chat',
-  path: '/chat',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ControllerRoute = ControllerRouteImport.update({
-  id: '/controller',
-  path: '/controller',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SandboxRoute = SandboxRouteImport.update({
@@ -104,8 +92,6 @@ const RoomsRoomNameRoute = RoomsRoomNameRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$hubId': typeof HubIdRouteWithChildren
-  '/chat': typeof ChatRoute
-  '/controller': typeof ControllerRoute
   '/sandbox': typeof SandboxRoute
   '/signin': typeof SigninRoute
   '/voice': typeof VoiceRoute
@@ -121,8 +107,6 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$hubId': typeof HubIdRouteWithChildren
-  '/chat': typeof ChatRoute
-  '/controller': typeof ControllerRoute
   '/sandbox': typeof SandboxRoute
   '/signin': typeof SigninRoute
   '/voice': typeof VoiceRoute
@@ -139,8 +123,6 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$hubId': typeof HubIdRouteWithChildren
-  '/chat': typeof ChatRoute
-  '/controller': typeof ControllerRoute
   '/sandbox': typeof SandboxRoute
   '/signin': typeof SigninRoute
   '/voice': typeof VoiceRoute
@@ -158,8 +140,6 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/$hubId'
-    | '/chat'
-    | '/controller'
     | '/sandbox'
     | '/signin'
     | '/voice'
@@ -175,8 +155,6 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/$hubId'
-    | '/chat'
-    | '/controller'
     | '/sandbox'
     | '/signin'
     | '/voice'
@@ -192,8 +170,6 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/$hubId'
-    | '/chat'
-    | '/controller'
     | '/sandbox'
     | '/signin'
     | '/voice'
@@ -210,8 +186,6 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   HubIdRoute: typeof HubIdRouteWithChildren
-  ChatRoute: typeof ChatRoute
-  ControllerRoute: typeof ControllerRoute
   SandboxRoute: typeof SandboxRoute
   SigninRoute: typeof SigninRoute
   VoiceRoute: typeof VoiceRoute
@@ -236,20 +210,6 @@ declare module '@tanstack/react-router' {
       path: '/$hubId'
       fullPath: '/$hubId'
       preLoaderRoute: typeof HubIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/chat': {
-      id: '/chat'
-      path: '/chat'
-      fullPath: '/chat'
-      preLoaderRoute: typeof ChatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/controller': {
-      id: '/controller'
-      path: '/controller'
-      fullPath: '/controller'
-      preLoaderRoute: typeof ControllerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sandbox': {
@@ -349,8 +309,6 @@ const HubIdRouteWithChildren = HubIdRoute._addFileChildren(HubIdRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   HubIdRoute: HubIdRouteWithChildren,
-  ChatRoute: ChatRoute,
-  ControllerRoute: ControllerRoute,
   SandboxRoute: SandboxRoute,
   SigninRoute: SigninRoute,
   VoiceRoute: VoiceRoute,
