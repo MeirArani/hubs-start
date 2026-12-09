@@ -510,6 +510,7 @@ export default function UIRoot(props: UIRootProps) {
                               }
                               scene={scene!}
                               onClose={() => {
+                                store.setState((s) => ({...s, activity: {...s.activity, chatActive: false}}))
                                 dispatchState({ type: 'setSidebar', id: null });
                               }}
                               autoFocus={state.chatAutofocus}

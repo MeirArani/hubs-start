@@ -57,6 +57,8 @@ export function Avatar({
     state.playerMetadata.get(room.sessionId),
   );
 
+  const chatActive = useSelector(store, (state) => state.activity.chatActive);
+
   console.log(useRoomState((state) => state.playerMetadata));
 
   const gltf = useGLTF('/avatar.glb');
@@ -102,14 +104,14 @@ export function Avatar({
   useFrame((state) => {
     const { forward, backward, left, right, jump, sprint } =
       getKeyboardControls();
-    if (jump) jumpBuffer.press();
+    if (jump && !chatActive) jumpBuffer.press();
     const camRot = state.camera.rotation;
     setAvatarControls({
-      forward,
-      backward,
-      left,
-      right,
-      jump,
+      forward: forward && !chatActive,
+      backward: backward && !chatActive,
+      left: left && !chatActive,
+      right: right && !chatActive,
+      jump: jump && !chatActive,
       sprint,
       camTheta: camRot.x,
       camPhi: camRot.y,
@@ -141,7 +143,7 @@ export function Avatar({
           </primitive>
           <Billboard position-y={1.9}>
             <Text fontSize={0.3} outlineWidth={0.03}>
-              {metadata?.displayName || ''}
+              {metadata?.displayName || 'guest'}
             </Text>
           </Billboard>
           <PerspectiveCamera

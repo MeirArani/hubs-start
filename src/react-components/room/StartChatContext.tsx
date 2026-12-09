@@ -141,7 +141,7 @@ function processChatLog(chatLog: ChatLog | undefined, localId?: string) {
 
   chatLog.forEach((msg) => {
     messageGroups = processChatMessage(messageGroups, {
-      name: msg.displayName,
+      name: msg.displayName === "" ? "guest" : msg.displayName,
       sent: msg.sessionId === localId,
       sessionId: msg.sessionId,
       type: 'chat',
