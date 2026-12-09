@@ -33,7 +33,7 @@ function RouteComponent() {
   // const { isMicEnabled, permissionStatus } = useMicrophoneStatus(scene);
   const isMicrophoneEnabled = true;
   const isMicrophoneMuted = false;
-  const permissionStatus: string = 'denied';
+  const permissionStatus = 'denied';
   //   const { micDeviceChanged, micDevices } = useMicrophone(scene);
   //   const canVoiceChat = useCan("voice_chat");
   const canVoiceChat = true;
@@ -201,7 +201,7 @@ function RouteComponent() {
           onClick={() => {
             store.setState((state) => ({
               ...state,
-              preferences: { ...state.preferences, micMuteOnEntry: true },
+              activity: { ...state.activity, hasAcceptedProfile: true },
             }));
             void navigate({ to: '/$hubId' });
           }}

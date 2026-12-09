@@ -43,7 +43,6 @@ const TextInput = memo(function TextInput({
   ) => {
     handleTextFieldFocus(e.target);
 
-    console.log('FOCUSED');
     store.setState((state) => ({
       ...state,
       activity: { ...state.activity, chatActive: true },
@@ -59,7 +58,6 @@ const TextInput = memo(function TextInput({
       ...state,
       activity: { ...state.activity, chatActive: false },
     }));
-    console.log('BLURRED');
 
     if (onBlur) {
       onBlur(e);

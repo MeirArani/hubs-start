@@ -54,6 +54,11 @@ export function Avatar({
   if (!room) return <></>;
 
   const chatActive = useSelector(store, (state) => state.activity.chatActive);
+  const acceptedProfile = useSelector(
+    store,
+    (state) => state.activity.hasAcceptedProfile,
+  );
+  const movementAllowed = !chatActive && acceptedProfile;
 
   const metadata = useRoomState((state) =>
     state.playerMetadata.get(room.sessionId),
@@ -104,15 +109,15 @@ export function Avatar({
   useFrame((state) => {
     const { forward, backward, left, right, jump, sprint } =
       getKeyboardControls();
-    if (jump && !chatActive) jumpBuffer.press();
+    if (jump && movementAllowed) jumpBuffer.press();
     const camRot = state.camera.rotation;
     setAvatarControls({
-      forward: forward && !chatActive,
-      backward: backward && !chatActive,
-      left: left && !chatActive,
-      right: right && !chatActive,
-      jump: jump && !chatActive,
-      sprint: sprint && !chatActive,
+      forward: forward && movementAllowed,
+      backward: backward && movementAllowed,
+      left: left && movementAllowed,
+      right: right && movementAllowed,
+      jump: jump && movementAllowed,
+      sprint: sprint && movementAllowed,
       camTheta: camRot.x,
       camPhi: camRot.y,
       camGamma: camRot.z,

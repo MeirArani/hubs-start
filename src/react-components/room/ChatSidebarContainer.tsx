@@ -79,18 +79,24 @@ export default function ChatSidebarContainer({
       } else if (e.key === 'Enter' && !e.shiftKey) {
         e.preventDefault();
         if (e.target.value.length <= MaxMessageLength) {
-          sendMessage(e.target.value);
-
-          console.log('Trying to send message');
-          if (room)
-            room.send('sendChatMessage', {
-              body: e.target.value,
-            });
-
           setMessage('');
-          // intentionally only doing this on "enter" press and not clicking of send button
-          if (e.target.value.startsWith('/')) {
-            onClose();
+
+          if (e.target.value.trim().length > 0) {
+            sendMessage(e.target.value);
+
+            console.log(
+              'Trying to send message',
+              e.target.value.trim().length > 0,
+            );
+            if (room && e.target.value.trim().length > 0)
+              room.send('sendChatMessage', {
+                body: e.target.value,
+              });
+
+            // intentionally only doing this on "enter" press and not clicking of send button
+            if (e.target.value.startsWith('/')) {
+              onClose();
+            }
           }
         }
       }
@@ -105,9 +111,11 @@ export default function ChatSidebarContainer({
   );
 
   const onSendMessage = useCallback(() => {
-    sendMessage(message.substring(0, MaxMessageLength));
     setMessage('');
-    console.log('Trying to send message');
+    console.log(`Trying to send message ${message.trim()}`);
+    if (message.trim().length <= 0) return;
+
+    sendMessage(message.substring(0, MaxMessageLength));
     if (room)
       room.send('sendChatMessage', {
         body: message.substring(0, MaxMessageLength),
