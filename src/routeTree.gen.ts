@@ -14,7 +14,6 @@ import { Route as HubIdRouteImport } from './routes/$hubId'
 import { Route as ChatRouteImport } from './routes/chat'
 import { Route as ControllerRouteImport } from './routes/controller'
 import { Route as SandboxRouteImport } from './routes/sandbox'
-import { Route as ScratchRouteImport } from './routes/scratch'
 import { Route as SigninRouteImport } from './routes/signin'
 import { Route as VoiceRouteImport } from './routes/voice'
 import { Route as ZustandRouteImport } from './routes/zustand'
@@ -49,11 +48,6 @@ const ControllerRoute = ControllerRouteImport.update({
 const SandboxRoute = SandboxRouteImport.update({
   id: '/sandbox',
   path: '/sandbox',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ScratchRoute = ScratchRouteImport.update({
-  id: '/scratch',
-  path: '/scratch',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SigninRoute = SigninRouteImport.update({
@@ -113,7 +107,6 @@ export interface FileRoutesByFullPath {
   '/chat': typeof ChatRoute
   '/controller': typeof ControllerRoute
   '/sandbox': typeof SandboxRoute
-  '/scratch': typeof ScratchRoute
   '/signin': typeof SigninRoute
   '/voice': typeof VoiceRoute
   '/zustand': typeof ZustandRoute
@@ -131,7 +124,6 @@ export interface FileRoutesByTo {
   '/chat': typeof ChatRoute
   '/controller': typeof ControllerRoute
   '/sandbox': typeof SandboxRoute
-  '/scratch': typeof ScratchRoute
   '/signin': typeof SigninRoute
   '/voice': typeof VoiceRoute
   '/zustand': typeof ZustandRoute
@@ -150,7 +142,6 @@ export interface FileRoutesById {
   '/chat': typeof ChatRoute
   '/controller': typeof ControllerRoute
   '/sandbox': typeof SandboxRoute
-  '/scratch': typeof ScratchRoute
   '/signin': typeof SigninRoute
   '/voice': typeof VoiceRoute
   '/zustand': typeof ZustandRoute
@@ -170,7 +161,6 @@ export interface FileRouteTypes {
     | '/chat'
     | '/controller'
     | '/sandbox'
-    | '/scratch'
     | '/signin'
     | '/voice'
     | '/zustand'
@@ -188,7 +178,6 @@ export interface FileRouteTypes {
     | '/chat'
     | '/controller'
     | '/sandbox'
-    | '/scratch'
     | '/signin'
     | '/voice'
     | '/zustand'
@@ -206,7 +195,6 @@ export interface FileRouteTypes {
     | '/chat'
     | '/controller'
     | '/sandbox'
-    | '/scratch'
     | '/signin'
     | '/voice'
     | '/zustand'
@@ -225,7 +213,6 @@ export interface RootRouteChildren {
   ChatRoute: typeof ChatRoute
   ControllerRoute: typeof ControllerRoute
   SandboxRoute: typeof SandboxRoute
-  ScratchRoute: typeof ScratchRoute
   SigninRoute: typeof SigninRoute
   VoiceRoute: typeof VoiceRoute
   ZustandRoute: typeof ZustandRoute
@@ -270,13 +257,6 @@ declare module '@tanstack/react-router' {
       path: '/sandbox'
       fullPath: '/sandbox'
       preLoaderRoute: typeof SandboxRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/scratch': {
-      id: '/scratch'
-      path: '/scratch'
-      fullPath: '/scratch'
-      preLoaderRoute: typeof ScratchRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/signin': {
@@ -372,7 +352,6 @@ const rootRouteChildren: RootRouteChildren = {
   ChatRoute: ChatRoute,
   ControllerRoute: ControllerRoute,
   SandboxRoute: SandboxRoute,
-  ScratchRoute: ScratchRoute,
   SigninRoute: SigninRoute,
   VoiceRoute: VoiceRoute,
   ZustandRoute: ZustandRoute,

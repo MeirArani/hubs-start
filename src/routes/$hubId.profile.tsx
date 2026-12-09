@@ -2,9 +2,7 @@ import { m } from '#/paraglide/messages';
 import BackButton from '#/react-components/input/BackButton';
 import { Modal } from '#/react-components/modal/Modal';
 import { AvatarSettingsContent } from '#/react-components/room/AvatarSettingsContent';
-import { store } from '#/store/store';
-import { createFileRoute, useNavigate } from '@tanstack/react-router';
-import { useSelector } from '@tanstack/react-store';
+import { createFileRoute } from '@tanstack/react-router';
 
 export const Route = createFileRoute('/$hubId/profile')({
   component: ProfileEntryPanel,

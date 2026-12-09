@@ -6,7 +6,7 @@ import type { Scene } from 'aframe';
 import type { Hub } from '#/core/hub';
 import { useRoom, useRoomState, useSessionEntity } from '#/core/colyseus';
 import { useSelector } from '@tanstack/react-store';
-import { store } from '#/store/store';
+import { store } from '#/store/Store';
 
 export interface HubContextParams {
   hub: Hub;

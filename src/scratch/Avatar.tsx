@@ -26,7 +26,7 @@ import { SkeletonUtils } from 'three-stdlib';
 import type { InputHandle } from '@colyseus/sdk';
 import { Leva } from 'leva';
 import { useSelector } from '@tanstack/react-store';
-import { store } from '#/store/store';
+import { store } from '#/store/Store';
 
 const NORMAL_FOV = 80;
 const SPRINT_FOV = 105;

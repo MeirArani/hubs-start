@@ -1,4 +1,4 @@
-import { store } from '#/store/store';
+import { store } from '#/store/Store';
 import { createClientOnlyFn, createIsomorphicFn } from '@tanstack/react-start';
 import { isIOS } from './is-mobile.client';
 

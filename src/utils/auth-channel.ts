@@ -2,7 +2,7 @@ import type HubChannel from '#/core/hub-channel';
 import { Socket } from 'phoenix';
 import { v4 as uuid } from 'uuid';
 
-import { store } from '#/store/store';
+import { store } from '#/store/Store';
 import { resetToRandomDefaultAvatar } from './identity';
 
 export default class AuthChannel {

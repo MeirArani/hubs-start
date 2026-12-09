@@ -14,7 +14,7 @@ import VolumeLevelBar from '#/react-components/misc/VolumeLevelBar';
 import ToolTip from '#/react-components/layout/ToolTip';
 import ToggleInput from '#/react-components/input/ToggleInput';
 import { useState } from 'react';
-import { store } from '#/store/store';
+import { store } from '#/store/Store';
 import InfoIcon from '@/react-components/icons/Info.svg?react';
 import SelectInputField from '#/react-components/input/SelectInputField';
 import VolumeOffIcon from '#/react-components/icons/VolumeOff.svg?react';

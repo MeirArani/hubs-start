@@ -1,5 +1,5 @@
 import { configs } from '../core/configs';
-import { store } from '#/store/store';
+import { store } from '#/store/Store';
 import type { Channel, Socket } from 'phoenix';
 import type { Hub, HubsChannelParams } from '#/types/hubs';
 import { getRouteApi } from '@tanstack/react-router';

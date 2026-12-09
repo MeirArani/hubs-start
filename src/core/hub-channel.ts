@@ -1,4 +1,3 @@
-import { store } from '#/store/store';
 import type { Permission } from '#/systems/aframe/permissions';
 import type { Hub, UserInfo } from '#/types/hubs';
 import { Presence, Channel, Socket } from 'phoenix';
@@ -9,6 +8,7 @@ import {
   migrateToChannel,
 } from '#/utils/phoenix-utils';
 import type { ObjectTypes } from './object-types';
+import { store } from '#/store/Store';
 
 export interface HubSettings {
   name: string;

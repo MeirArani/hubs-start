@@ -1,4 +1,4 @@
-import { store } from '#/store/store';
+import { store } from '#/store/Store';
 import { useSelector } from '@tanstack/react-store';
 import { useEffect } from 'react';
 import type { ReactNode } from 'react';

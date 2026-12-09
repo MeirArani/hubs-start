@@ -19,7 +19,7 @@ import RoomEntryModal from './room/RoomEntryModal';
 import { AudioContext } from './WrapWithAudio';
 import PreloadOverlay from './PreloadOverlay';
 import type { UserInfo } from '#/types/hubs';
-import { store } from '#/store/store';
+import { store } from '#/store/Store';
 import { _useStore, useSelector } from '@tanstack/react-store';
 import type HubChannel from '#/core/hub-channel';
 import { m } from '@/paraglide/messages.js';

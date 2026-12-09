@@ -1,7 +1,7 @@
 import { useEntityInstance, useRoom, useRoomState } from '#/core/colyseus';
 import { useSelector } from '@tanstack/react-store';
 import RemoteAvatar from './RemoteAvatar';
-import { store } from '#/store/store';
+import { store } from '#/store/Store';
 import { socket } from '#/socket.client';
 import type { PlayerMetadata } from '#/colyseus/rooms/schema/HubRoomState';
 

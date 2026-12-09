@@ -1,5 +1,5 @@
 import { useMouse } from '#/input/UserInput.client';
-import { store } from '#/store/store';
+import { store } from '#/store/Store';
 import { Layers } from '#/utils/camera-layers';
 import { getLastWorldPosition } from '#/utils/three-utils';
 import { Box } from '@react-three/drei';

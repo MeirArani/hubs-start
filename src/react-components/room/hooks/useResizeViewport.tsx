@@ -6,7 +6,7 @@ import {
 } from '#/utils/screen-orientation';
 import type { Scene } from 'aframe';
 import { useSelector } from '@tanstack/react-store';
-import { store } from '#/store/store';
+import { store } from '#/store/Store';
 import { PerspectiveCamera } from 'three';
 import { useOrientation } from '@uidotdev/usehooks';
 import useResizeObserver from '@react-hook/resize-observer';

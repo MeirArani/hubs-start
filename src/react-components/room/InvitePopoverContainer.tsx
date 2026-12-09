@@ -6,7 +6,7 @@ import {
 } from './InvitePopover';
 import type HubChannel from '#/core/hub-channel';
 import { useRouter } from '@tanstack/react-router';
-import { store } from '#/store/store';
+import { store } from '#/store/Store';
 import { useEffect, useRef } from 'react';
 import { useInviteUrl } from './hooks/useInviteUrl';
 import { shareInviteUrl } from '#/utils/share';

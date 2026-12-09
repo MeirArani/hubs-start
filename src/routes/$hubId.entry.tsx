@@ -1,6 +1,6 @@
 import { Modal } from '#/react-components/modal/Modal';
 import type { ModalProps } from '#/react-components/modal/Modal';
-import { store } from '#/store/store';
+import { store } from '#/store/Store';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useSelector } from '@tanstack/react-store';
 import { useContext, useEffect } from 'react';

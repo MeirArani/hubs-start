@@ -8,9 +8,9 @@ import { createRunnableDevEnvironment } from "vite-plus";
 
 import viteReact, { reactCompilerPreset } from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
-import { nitro } from "nitro/vite";
+// import { nitro } from "nitro/vite";
 import svgr from "vite-plugin-svgr";
-import { colyseus } from "colyseus/vite";
+// import { colyseus } from "colyseus/vite";
 
 const config = defineConfig({
   staged: {
@@ -297,6 +297,7 @@ const config = defineConfig({
   },
   server: {
     port: 3000,
+    allowedHosts: ["xr.icer.kyushu-u.ac.jp", "stream.xr.icer.kyushu-u.ac.jp"],
     ws: {
       protocol: "ws",
       "host": "",
@@ -344,9 +345,11 @@ const config = defineConfig({
     //   }
     // }),
     viteReact(),
-    babel({
-      presets: [reactCompilerPreset()],
-    }),
+    // babel({
+
+    //   presets: [reactCompilerPreset()],
+    //   plugins: ["babel-plugin-transform-import-meta"]
+    // }),
     // colyseus({
     //   serverEntry: "./server/src/app.config.ts",
     //   serveClient: true,

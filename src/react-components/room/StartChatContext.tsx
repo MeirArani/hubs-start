@@ -175,7 +175,7 @@ export function StartChatContextProvider({
     // messageGroupsRef.current = messageGroups;
   }, [messageGroups]);
 
-  const socket = useSocket();
+  // const socket = useSocket();
 
   // const onNewMessage = (newMessage: MessageEventServer) => {
   //   newMessage.sent =
@@ -190,11 +190,11 @@ export function StartChatContextProvider({
   // }, [setMessageGroups, setUnreadMessages, isMod]);
 
   const sendMessage = useCallback((message: string) => {
-    if (!socket.id) return;
-    socket.emit('message', {
-      body: message,
-      type: 'chat',
-    });
+    // if (!socket.id) return;
+    // socket.emit('message', {
+    //   body: message,
+    //   type: 'chat',
+    // });
   }, []);
 
   const setMessagesRead = useCallback(() => {

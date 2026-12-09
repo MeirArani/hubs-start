@@ -11,7 +11,7 @@ import TextInputField from '../input/TextInputField';
 import { m } from '#/paraglide/messages';
 import Button from '../input/Button';
 import { useSelector } from '@tanstack/react-store';
-import { store } from '#/store/store';
+import { store } from '#/store/Store';
 import { preventOverflow } from '@popperjs/core';
 import { getRouteApi } from '@tanstack/react-router';
 import { useRoom, useSessionEntity } from '#/core/colyseus';

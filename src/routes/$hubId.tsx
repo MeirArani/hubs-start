@@ -20,8 +20,7 @@ import { Physics } from '@react-three/rapier';
 import Scene from '#/scratch/Scene';
 import { client, RoomProvider } from '#/core/colyseus';
 import ConnectionManager from '#/components/ConnectionManager';
-import { useSelector } from '@tanstack/react-store';
-import { store } from '#/store/store';
+
 
 const HubSearchParams = z.object({
   hub_invite_id: z.string().optional().catch(''),

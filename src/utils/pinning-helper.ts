@@ -2,7 +2,7 @@ import type HubChannel from '#/core/hub-channel';
 import type { Entity } from 'aframe';
 import type AuthChannel from './auth-channel';
 import { m, type LocalizedString } from '@/paraglide/messages';
-import { store } from '#/store/store';
+import { store } from '#/store/Store';
 import { getPromotionTokenForFile } from './media-utils';
 
 interface ConditionalSignInParams {

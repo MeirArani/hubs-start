@@ -13,10 +13,6 @@ import {
   useRoomState,
 } from '#/core/colyseus';
 import { SkeletonUtils } from 'three-stdlib';
-import { useSelector } from '@tanstack/react-store';
-import { store } from '#/store/store';
-import useSocket from '#/hooks/useSocket';
-
 export default function RemoteAvatar({
   playerId,
   ...rest
