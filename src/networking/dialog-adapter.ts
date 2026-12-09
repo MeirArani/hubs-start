@@ -415,7 +415,7 @@ export class DialogAdapter extends EventEmitter {
       this._retryConnectWithNewHost();
     });
 
-    // eslint-disable-next-line no-unused-vars
+    // oxlint-disable-next-line no-unused-vars
     this._protoo.on('request', async (request, accept, reject) => {
       this.emitRTCEvent(
         'info',

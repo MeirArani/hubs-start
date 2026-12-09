@@ -1,6 +1,7 @@
 import {
   RigidBody,
   KinematicCharacterController,
+  QueryFilterFlags,
 } from '@dimforge/rapier3d-compat';
 import {
   Euler,
@@ -106,11 +107,11 @@ export function applyInput(
         : angleMath.w < -Math.PI
           ? angleMath.w + 2 * Math.PI
           : angleMath.w;
+    ap.heading = ap.heading;
   }
   ap.vx = MathUtils.lerp(ap.vx, inputDir.x, smoothFactor);
   ap.vy += jumpG * smoothFactor;
   ap.vz = MathUtils.lerp(ap.vz, inputDir.z, smoothFactor);
-
   if (cmd.jump && ap.grounded) {
     ap.jumping = true;
     // ap.grounded = false;
@@ -144,7 +145,11 @@ export function applyInput(
   // Force update the collider here.
   cc.setTranslation({ x: ap.x, y: ap.y, z: ap.z });
 
-  kc.computeColliderMovement(cc, desiredMovement);
+  kc.computeColliderMovement(
+    cc,
+    desiredMovement,
+    QueryFilterFlags.EXCLUDE_KINEMATIC,
+  );
   const dx = kc.computedMovement();
   ap.x += dx.x;
   ap.y += dx.y;

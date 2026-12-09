@@ -1,14 +1,9 @@
-import {
-  type ReactNode,
-  createContext,
-  useCallback,
-  useEffect,
-  useState,
-} from 'react';
+import { createContext, useCallback, useEffect, useState } from 'react';
+import type { ReactNode } from 'react';
 import { useRole } from './hooks/useRole';
 
 type ChatContextValuesT = {
-  messageGroups: any[];
+  messageGroups: Array<any>;
   sendMessage: (message: any) => void;
   unreadMessages?: boolean;
   setMessagesRead?: () => void;
@@ -20,7 +15,7 @@ type NewMessageT = {
   name: string;
   sent: boolean;
   sessionId: string;
-  messages: NewMessageT[];
+  messages: Array<NewMessageT>;
 };
 
 export const ChatContext = createContext<ChatContextValuesT>({
@@ -33,7 +28,7 @@ let uniqueMessageId = 0;
 const NEW_MESSAGE_GROUP_TIMEOUT = 1000 * 60;
 
 function shouldCreateNewMessageGroup(
-  messageGroups: NewMessageT[],
+  messageGroups: Array<NewMessageT>,
   newMessage: NewMessageT,
   now: number,
 ) {
@@ -59,7 +54,10 @@ function shouldCreateNewMessageGroup(
   return now - lastMessage.timestamp > NEW_MESSAGE_GROUP_TIMEOUT;
 }
 
-function processChatMessage(messageGroups: any[], newMessage: NewMessageT) {
+function processChatMessage(
+  messageGroups: Array<any>,
+  newMessage: NewMessageT,
+) {
   const now = Date.now();
   const { name, sent, sessionId, ...messageProps } = newMessage;
 
@@ -89,7 +87,10 @@ function processChatMessage(messageGroups: any[], newMessage: NewMessageT) {
 
 // Returns the new message groups array when we receive a message.
 // If the message is ignored, we return the original message group array.
-function updateMessageGroups(messageGroups: any[], newMessage: NewMessageT) {
+function updateMessageGroups(
+  messageGroups: Array<any>,
+  newMessage: NewMessageT,
+) {
   switch (newMessage.type) {
     case 'join':
     case 'entered':
@@ -128,7 +129,7 @@ export function ChatContextProvider({
   messageDispatch,
   children,
 }: ChatContextProviderPropsT) {
-  const [messageGroups, setMessageGroups] = useState<NewMessageT[]>([]);
+  const [messageGroups, setMessageGroups] = useState<Array<NewMessageT>>([]);
   const [unreadMessages, setUnreadMessages] = useState<boolean>(false);
   const isMod = useRole({ role: 'owner' });
 
@@ -149,22 +150,16 @@ export function ChatContextProvider({
       }
     }
 
-    if (messageDispatch) {
-      messageDispatch.addEventListener('message', onReceiveMessage);
-    }
+    messageDispatch.addEventListener('message', onReceiveMessage);
 
     return () => {
-      if (messageDispatch) {
-        messageDispatch.removeEventListener('message', onReceiveMessage);
-      }
+      messageDispatch.removeEventListener('message', onReceiveMessage);
     };
   }, [messageDispatch, setMessageGroups, setUnreadMessages, isMod]);
 
   const sendMessage = useCallback(
     (message: string) => {
-      if (messageDispatch) {
-        messageDispatch.dispatch(message);
-      }
+      messageDispatch.dispatch(message);
     },
     [messageDispatch],
   );

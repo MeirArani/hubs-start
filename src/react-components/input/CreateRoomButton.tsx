@@ -2,19 +2,23 @@ import { createServerFn } from '@tanstack/react-start';
 import Button from './Button';
 import generateHubName from '#/utils/dummy';
 import { useNavigate } from '@tanstack/react-router';
+import type { MouseEvent } from 'react';
+import axios from 'axios';
+import { generateRoomName, tryCreateRoom } from '#/utils/rooms.functions';
+
 export default function CreateRoomButton() {
   const navigate = useNavigate({ from: '/' });
   return (
     <Button
       preset="primary"
       xl
-      onClick={async (e) => {
+      onClick={async (e: MouseEvent) => {
         e.preventDefault();
-        const hub = await createNewHub();
-        const { hubId } = hub;
-        navigate({
+        const hub = await tryCreateRoom({ data: { id: generateRoomName() } });
+        const { roomId } = hub;
+        await navigate({
           to: '/$hubId/entry',
-          params: { hubId },
+          params: { hubId: roomId },
         });
       }}
     >
@@ -31,7 +35,6 @@ async function createNewHub() {
     data: { name: generateHubName() },
   });
   // Store CreatorAssignmentTokens
-
   return hub;
 }
 

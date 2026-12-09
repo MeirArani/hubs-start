@@ -1,12 +1,7 @@
 import { handleTextFieldBlur, handleTextFieldFocus } from '#/utils/focus-utils';
 import WarningIcon from '../icons/Warning.svg?react';
-import {
-  memo,
-  type FocusEvent,
-  type FocusEventHandler,
-  type ReactNode,
-  type Ref,
-} from 'react';
+import { memo } from 'react';
+import type { FocusEvent, FocusEventHandler, ReactNode, Ref } from 'react';
 import TextareaAutosize from 'react-textarea-autosize';
 
 // import '#/styles/sass/input/TextInput.module.scss';

@@ -5,6 +5,7 @@ import {
   playground,
   createRouter,
   createEndpoint,
+  matchMaker,
 } from 'colyseus';
 
 /**
@@ -17,7 +18,7 @@ export const server = defineServer({
    * Define your room handlers:
    */
   rooms: {
-    hubs_room: defineRoom(HubsRoom),
+    hubs_room: defineRoom(HubsRoom).enableRealtimeListing(),
   },
 
   /**
@@ -27,11 +28,11 @@ export const server = defineServer({
    *   client.http.get("/api/hello").then((response) => {})
    *
    */
-  routes: createRouter({
-    api_hello: createEndpoint('/api/hello', { method: 'GET' }, async (ctx) => {
-      return { message: 'Hello World' };
-    }),
-  }),
+  // routes: createRouter({
+  //   api_hello: createEndpoint('/api/hello', { method: 'GET' }, async (ctx) => {
+  //     return { message: 'Hello World' };
+  //   }),
+  // }),
 
   // /**
   //  * Bind your custom express routes here:

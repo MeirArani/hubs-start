@@ -1,11 +1,7 @@
-import {
-  memo,
-  type HTMLAttributes,
-  type HTMLProps,
-  type ReactNode,
-  type Ref,
-} from 'react';
-import IconButton, { type IconButtonProps } from '../input/IconButton';
+import { memo } from 'react';
+import type { HTMLAttributes, HTMLProps, ReactNode, Ref } from 'react';
+import IconButton from '../input/IconButton';
+import type { IconButtonProps } from '../input/IconButton';
 import WandIcon from '../icons/Wand.svg?react';
 import SendIcon from '../icons/Send.svg?react';
 import AttachIcon from '../icons/Attach.svg?react';
@@ -19,7 +15,8 @@ import { ParaglideMessage } from '@inlang/paraglide-js-react';
 import ShareIcon from '../icons/Share.svg?react';
 import { permissionMessage } from './PermissionNotifications';
 import { CloseButton } from '../input/CloseButton';
-import Sidebar, { type SidebarProps } from '../sidebar/Sidebar';
+import Sidebar from '../sidebar/Sidebar';
+import type { SidebarProps } from '../sidebar/Sidebar';
 import type { TextAreaInputProps } from '../input/TextAreaInput';
 import TextAreaInput from '../input/TextAreaInput';
 import { formatMessageBody } from '#/utils/chat-message-utils';
@@ -268,7 +265,7 @@ function MessageBubble({
 }: MessageBubbleProps) {
   const styles = {
     sent: sent
-      ? 'bg-chat-bubble-sent text-chat-bubble-sent self-end [&>a]:text-chat-bubble-text-sent [&>a]:hover:text-chat-bubble-link-sent-hover [&>a]:active:bg-chat-bubble-link-sent-pressed'
+      ? 'bg-chat-bubble-sent text-chat-bubble-text-sent self-end [&>a]:text-chat-bubble-text-sent [&>a]:hover:text-chat-bubble-link-sent-hover [&>a]:active:bg-chat-bubble-link-sent-pressed'
       : 'bg-chat-bubble-received ',
     monospace: monospace ? 'font-mono' : '',
     permission: permission
@@ -366,7 +363,7 @@ export interface ChatMessageGroupProps {
   sent?: boolean;
   sender?: string;
   timestamp?: any;
-  messages?: ChatMessage[];
+  messages?: Array<ChatMessage>;
 }
 
 export function ChatMessageGroup({
@@ -375,16 +372,22 @@ export function ChatMessageGroup({
   timestamp,
   messages,
 }: ChatMessageGroupProps) {
+  // TODO: Timestamp stuff here
   return (
-    <li className="flex flex-col grow list-none py-0 px-4 overflow-y-auto min-h-0">
+    <li className="flex flex-col list-none py-0 px-4 overflow-y-auto min-h-0">
       <p
-        className={`text-text-secondary font-xs flex m-0.5 ${sent ? `self-end` : ``}`}
+        className={`text-text-secondary font-xs flex m-0.5 ${sent ? `` : `self-end`}`}
       >
-        {sender} // TODO: Timestamp stuff here
+        {sender}
       </p>
       <ul className="flex flex-col">
         {messages?.map((message) => (
-          <li key={message.id}>{getMessageComponent(message, sent)}</li>
+          <li
+            className={`flex ${sent ? 'flex-row' : 'flex-row-reverse'}`}
+            key={message.id}
+          >
+            {getMessageComponent(message, sent)}
+          </li>
         ))}
       </ul>
     </li>
@@ -394,7 +397,7 @@ export function ChatMessageGroup({
 export interface PermissionMessageGroupProps {
   sent?: boolean;
   timestamp?: any;
-  messages?: PermissionMessage[];
+  messages?: Array<PermissionMessage>;
 }
 export function PermissionMessageGroup({
   sent,

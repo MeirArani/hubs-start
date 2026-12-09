@@ -1,5 +1,5 @@
 /// <reference types="vite-plugin-svgr/client" />
-
+/// <reference types="vite/client" />
 interface ViteTypeOptions {
   // By adding this line, you can make the type of ImportMetaEnv strict
   // to disallow unknown keys.
@@ -22,6 +22,10 @@ interface ImportMetaEnv {
   readonly HUBS_GA_TRACKING_ID: string;
   readonly HUBS_UPLOADS_HOST: string;
   readonly HUBS_SENTRY_DSN: string;
+  readonly LIVEKIT_API_KEY: string;
+  readonly LIVEKIT_API_SECRET: string;
+  readonly LIVEKIT_URL: string;
+  readonly VITE_APP_TITLE: string;
 }
 
 interface ImportMeta {

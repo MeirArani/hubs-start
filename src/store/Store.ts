@@ -4,6 +4,12 @@ import {
 } from '#/utils/screen-orientation';
 import { createStore } from '@tanstack/store';
 
+interface Profile {
+  avatarId?: string;
+  displayName?: string;
+  pronouns?: string;
+}
+
 interface HubsStore {
   preferences: {
     cursorSize: number;
@@ -22,15 +28,15 @@ interface HubsStore {
     email: string | null;
     token: string | null;
   };
-  profile: {
-    avatarId: string;
-    displayName: string;
-    pronouns?: string;
-  };
-  creatorAssignmentTokens?: { hubId: string; creatorAssignmentToken: string }[];
-  embedTokens?: { hubId: string; embedToken: string }[];
-  onLoadActions?: { action: string; args: any }[];
-  uploadPromotionTokens?: { fieldId: string; promotionToken: string }[];
+  profile: Profile;
+  remoteProfiles: Array<Profile>;
+  creatorAssignmentTokens?: Array<{
+    hubId: string;
+    creatorAssignmentToken: string;
+  }>;
+  embedTokens?: Array<{ hubId: string; embedToken: string }>;
+  onLoadActions?: Array<{ action: string; args: any }>;
+  uploadPromotionTokens?: Array<{ fieldId: string; promotionToken: string }>;
   waitingOnAudio?: boolean;
 }
 
@@ -58,8 +64,9 @@ export const store = createStore<HubsStore>({
   },
   credentials: { email: null, token: null },
   profile: {
-    avatarId: '',
-    displayName: '',
+    avatarId: undefined,
+    displayName: undefined,
   },
+  remoteProfiles: [],
   waitingOnAudio: false,
 });

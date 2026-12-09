@@ -5,9 +5,9 @@ import React, {
   useRef,
   useCallback,
   useEffect,
-  type ChangeEvent,
 } from 'react';
-import { ChatContext } from './ChatContext';
+import type { ChangeEvent } from 'react';
+import { StartChatContext } from './StartChatContext';
 import { useRole } from './hooks/useRole';
 import { useMaintainScrollPosition } from '../misc/useMaintainScrollPosition';
 import { usePermissions } from './hooks/usePermissions';
@@ -27,6 +27,7 @@ import {
 } from './ChatSidebar';
 import { m } from '#/paraglide/messages';
 import { PermissionNotification } from './PermissionNotifications';
+import { useRoom, useRoomState } from '#/core/colyseus';
 
 export interface ChatSidebarContainerProps {
   scene: Scene;
@@ -48,29 +49,44 @@ export default function ChatSidebarContainer({
   onClose,
 }: ChatSidebarContainerProps) {
   const { messageGroups, sendMessage, setMessagesRead } =
-    useContext(ChatContext);
+    useContext(StartChatContext);
   const [onScrollList, listRef, scrolledToBottom] =
     useMaintainScrollPosition(messageGroups);
   const [message, setMessage] = useState(initialValue || '');
   const [isCommand, setIsCommand] = useState(false);
-  const { text_chat: canTextChat } = usePermissions();
+  const { textChat } = usePermissions();
   const isMod = useRole({ role: 'owner' });
   const { textChat: textChatEnabled } = useRoomPermissions();
   const typingTimeoutRef = useRef(0);
   const inputRef = useRef<HTMLInputElement>(null);
 
+  const { room } = useRoom();
+
   const onKeyDown = useCallback(
-    (e: React.KeyboardEvent<HTMLInputElement>) => {
-      if (!(e.target instanceof HTMLInputElement)) return;
+    (e: React.KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+      if (
+        !(
+          e.target instanceof HTMLInputElement ||
+          e.target instanceof HTMLTextAreaElement
+        )
+      )
+        return;
 
       setIsCommand(e.target.value.startsWith('/'));
-      if (!canTextChat && !isCommand) return;
+      if (!textChat && !isCommand) return;
       if (e.key === 'Escape') {
         onClose();
       } else if (e.key === 'Enter' && !e.shiftKey) {
         e.preventDefault();
         if (e.target.value.length <= MaxMessageLength) {
           sendMessage(e.target.value);
+
+          console.log('Trying to send message');
+          if (room)
+            room.send('sendChatMessage', {
+              body: e.target.value,
+            });
+
           setMessage('');
           // intentionally only doing this on "enter" press and not clicking of send button
           if (e.target.value.startsWith('/')) {
@@ -85,12 +101,17 @@ export default function ChatSidebarContainer({
       );
       window.APP.hubChannel?.beginTyping();
     },
-    [sendMessage, setMessage, onClose, canTextChat, isCommand],
+    [sendMessage, setMessage, onClose, textChat, isCommand],
   );
 
   const onSendMessage = useCallback(() => {
     sendMessage(message.substring(0, MaxMessageLength));
     setMessage('');
+    console.log('Trying to send message');
+    if (room)
+      room.send('sendChatMessage', {
+        body: message.substring(0, MaxMessageLength),
+      });
   }, [message, sendMessage, setMessage]);
 
   const onSpawnMessage = () => {
@@ -137,7 +158,7 @@ export default function ChatSidebarContainer({
     inputRef.current?.setSelectionRange(len, len);
     // We only want this effect to run on initial mount even if autoFocus were to change.
     // This does not happen in practice, but this is more correct.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -174,7 +195,7 @@ export default function ChatSidebarContainer({
   //   }
 
   const isOverMaxLength = message.length > MaxMessageLength;
-  const isDisabled = message.length === 0 || isOverMaxLength || !canTextChat;
+  const isDisabled = message.length === 0 || isOverMaxLength || !textChat;
 
   return (
     <ChatSidebar onClose={onClose}>
@@ -187,7 +208,7 @@ export default function ChatSidebarContainer({
           return <ChatMessageGroup key={id} {...entry} />;
         })}
       </ChatMessageList>
-      {!canTextChat && <PermissionNotification permission={'text_chat'} />}
+      {!textChat && <PermissionNotification permission={'text_chat'} />}
       {!textChatEnabled && isMod && (
         <PermissionNotification permission={'text_chat'} isMod={true} />
       )}

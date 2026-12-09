@@ -1,12 +1,7 @@
-import {
-  createStartHandler,
-  defaultStreamHandler,
-} from '@tanstack/react-start/server';
-import { createServerEntry } from '@tanstack/react-start/server-entry';
+import handler from '@tanstack/react-start/server-entry';
 
-const handler = createStartHandler({
-  handler: defaultStreamHandler,
-  transformAssets: process.env.CDN_ORIGIN || '',
-});
-
-export default createServerEntry({ fetch: handler });
+export default {
+  fetch(request: Request) {
+    return handler.fetch(request);
+  },
+};

@@ -25,7 +25,7 @@ export function formatMessageBody({
 
   const messages = cleanedBody.split('\n').map((message: string, i: number) => (
     <p key={i}>
-      <Linkify properties={{ target: '_blank', rel: 'noopener referrer' }}>
+      <Linkify options={{ target: '_blank', rel: 'noopener referrer' }}>
         {toEmojis(message, { className: emojiClassName })}
       </Linkify>
     </p>

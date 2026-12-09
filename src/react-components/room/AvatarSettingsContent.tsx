@@ -1,12 +1,12 @@
-import {
-  useEffect,
-  useRef,
-  type ReactNode,
-  type RefObject,
-  type SubmitEvent,
-  type SubmitEventHandler,
+import { useEffect, useRef, useState } from 'react';
+import type {
+  ReactNode,
+  RefObject,
+  SubmitEvent,
+  SubmitEventHandler,
 } from 'react';
-import { Column, type ColumnProps } from '../layout/Column';
+import { Column } from '../layout/Column';
+import type { ColumnProps } from '../layout/Column';
 import TextInputField from '../input/TextInputField';
 import { m } from '#/paraglide/messages';
 import Button from '../input/Button';
@@ -14,6 +14,7 @@ import { useSelector } from '@tanstack/react-store';
 import { store } from '#/store/store';
 import { preventOverflow } from '@popperjs/core';
 import { getRouteApi } from '@tanstack/react-router';
+import { useRoom, useSessionEntity } from '#/core/colyseus';
 
 export interface AvatarSettingsContentProps extends Omit<
   ColumnProps,
@@ -31,11 +32,15 @@ export function AvatarSettingsContent({
   avatarPreview,
 }: AvatarSettingsContentProps) {
   const route = getRouteApi('/$hubId/profile');
+
+  const { room } = useRoom();
   const navigate = route.useNavigate();
   const displayNamePattern = '^[A-Za-z0-9_~\\s\\-]{3,32}$';
   const pronounsPattern = '^([a-zA-Z]{1,32}[\\/, ]\\s*){0,4}[a-zA-Z]{1,32}$';
   const nameInputRef = useRef<HTMLInputElement>(null);
   const pronounsInputRef = useRef<HTMLInputElement>(null);
+  const [displayNameInput, setDisplayNameInput] = useState('');
+  const [pronounsInput, setPronounsInput] = useState('');
   const { displayName, avatarId, pronouns } = useSelector(
     store,
     (state) => state.profile,
@@ -73,34 +78,24 @@ export function AvatarSettingsContent({
       <TextInputField
         disabled={disableDisplayNameInput}
         label={m['avatar-settings-content.display-name-label']()}
-        value={displayName}
+        value={displayNameInput}
         pattern={displayNamePattern}
         placeholder="displayed over your avatar"
         spellCheck="false"
         required
         onKeyDown={(e) => e.stopPropagation()}
         onKeyUp={(e) => e.stopPropagation()}
-        onChange={(e) =>
-          store.setState((prev) => ({
-            ...prev,
-            profile: { ...prev.profile, displayName: e.target.value },
-          }))
-        }
+        onChange={(e) => setDisplayNameInput(e.target.value)}
         description={m['avatar-settings-content.display-name-description']()}
         ref={nameInputRef}
       />
       <TextInputField
         label={m['avatar-settings-content.pronouns-label']()}
-        value={pronouns}
+        value={pronounsInput}
         pattern={pronounsPattern}
         placeholder="slash, comma, or space separated"
         spellCheck="false"
-        onChange={(e) =>
-          store.setState((prev) => ({
-            ...prev,
-            profile: { ...prev.profile, pronouns: e.target.value },
-          }))
-        }
+        onChange={(e) => setPronounsInput(e.target.value)}
         ref={pronounsInputRef}
       />
       <div className="flex flex-col relative items-center">
@@ -119,6 +114,17 @@ export function AvatarSettingsContent({
         preset="accept"
         type="submit"
         onClick={() => {
+          if (room)
+            room.send('setDisplayName', { displayName: displayNameInput });
+          // store.setState((prev) => ({
+          //   ...prev,
+          //   profile: {
+          //     ...prev.profile,
+          //     avatarId: room?.sessionId,
+          //     displayName: displayNameInput,
+          //     pronouns: pronounsInput,
+          //   },
+          // }));
           navigate({ to: '/$hubId/audio' });
         }}
       >

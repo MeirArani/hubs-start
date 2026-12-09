@@ -9,13 +9,14 @@ import { Client } from '@colyseus/sdk';
 import { type HubsRoom } from '../../server/src/rooms/HubRoom';
 import { createRoomContext } from '@colyseus/react';
 // import { TickRate } from '../../server/src/rooms/HubRoom';
+import type { server } from '../../server/src/app.config';
 
 export const Route = createFileRoute('/scratch')({
   component: RouteComponent,
   ssr: false,
 });
 
-const client = new Client('ws://localhost:2567');
+const client = new Client<typeof server>('ws://localhost:2567');
 export const {
   RoomProvider,
   useRoom,
@@ -30,20 +31,15 @@ export const {
 } = createRoomContext<HubsRoom>({ predict: { mode: 'lerp', delay: 100 } });
 
 function RouteComponent() {
-  useAttachAll('players', {
-    mode: 'lerp',
-    fields: ['x', 'y', 'z', 'vx', 'vy', 'vz'],
-  });
-
-  useAttachAll('players', { mode: 'lerp', fields: ['heading'], angle: true });
-
-  useEffect(() => {
-    import('@colyseus/sdk/debug');
-  });
+  console.log("We're not re-rendering scratch are we?");
   return (
     <>
       <ClientOnly>
-        <RoomProvider connect={() => client.joinOrCreate('hubs_room')}>
+        <RoomProvider
+          connect={() =>
+            client.joinOrCreate('hubs_room', { roomId: 'testing' })
+          }
+        >
           <Canvas>
             <Suspense>
               <Physics debug timeStep={1 / 30} paused>

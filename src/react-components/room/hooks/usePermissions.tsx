@@ -1,9 +1,8 @@
 import { useState, useEffect } from 'react';
 
+// TODO: Real permissions
 export function usePermissions() {
-  const [permissions, setPermissions] = useState(
-    window.APP.hubChannel?._permissions,
-  );
+  const [permissions, setPermissions] = useState({ textChat: true });
 
   useEffect(() => {
     const onPermissionsUpdated = () => {

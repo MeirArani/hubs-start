@@ -14,14 +14,16 @@
     }
   },
   "scripts": {
-    "dev": "vite dev --port 3000 --configLoader native",
+    "dev": "VITE_USE_NITRO=true vp dev --port 3000 --configLoader native",
+    "dev2": "cross-env NODE_ENV=development tsx express-server.ts",
     "generate-routes": "tsr generate",
-    "build": "vite build",
-    "preview": "vite preview",
-    "test": "vitest run",
-    "lint": "eslint",
-    "format": "prettier --write . && eslint --fix",
-    "check": "prettier --check ."
+    "build": "vp build",
+    "preview": "vp preview",
+    "test": "vp test run",
+    "lint": "vp lint",
+    "format": "vp fmt . && vp lint --fix",
+    "check": "vp fmt --check .",
+    "prepare": "vp config"
   },
   "dependencies": {
     "@colyseus/react": "^0.18.2",
@@ -34,6 +36,7 @@
     "@fortawesome/free-solid-svg-icons": "^7.2.0",
     "@fortawesome/react-fontawesome": "^3.3.1",
     "@inlang/paraglide-js-react": "^1.0.2",
+    "@livekit/components-react": "^2.9.26",
     "@popperjs/core": "^2.11.8",
     "@react-hook/resize-observer": "^2.0.2",
     "@react-three/drei": "^10.7.8",
@@ -41,10 +44,11 @@
     "@react-three/rapier": "^2.2.0",
     "@tailwindcss/vite": "^4.1.18",
     "@tanstack/react-devtools": "^0.10.14",
+    "@tanstack/react-query": "^5.108.0",
     "@tanstack/react-router": "^1.170.46",
     "@tanstack/react-router-devtools": "^1.167.2",
     "@tanstack/react-router-ssr-query": "^1.167.1",
-    "@tanstack/react-start": "^1.169.4",
+    "@tanstack/react-start": "^1.169.5",
     "@tanstack/react-store": "^0.11.0",
     "@tanstack/router-plugin": "^1.132.0",
     "@tanstack/store": "^0.11.2",
@@ -55,9 +59,11 @@
     "aframe": "^1.8.0",
     "aframe-typescript-class-components": "^0.3.3",
     "animejs": "^4.5.0",
+    "axios": "^1.21.1",
     "bitecs": "^0.4.0",
     "colyseus": "^0.18.5",
     "cross-env": "^10.1.0",
+    "crossws": "^0.4.17",
     "dashjs": "^5.2.0",
     "downshift": "^9.4.0",
     "eventemitter3": "^5.0.4",
@@ -67,6 +73,7 @@
     "leva": "^0.10.1",
     "linkify-react": "^4.3.3",
     "linkifyjs": "^4.3.3",
+    "livekit-server-sdk": "^2.20.1",
     "lodash-es": "^4.18.1",
     "lucide-react": "^0.545.0",
     "mediasoup-client": "^3.21.0",
@@ -74,6 +81,7 @@
     "navcat": "^0.4.1",
     "networked-aframe": "^0.14.3",
     "nitro": "npm:nitro-nightly@latest",
+    "node-three-gltf": "^2.1.0",
     "phoenix": "^1.8.8",
     "protoo-client": "^4.0.8",
     "react": "^19.2.0",
@@ -86,6 +94,7 @@
     "react-use-css-breakpoints": "^1.0.5",
     "screenfull": "^6.0.2",
     "socket.io": "^4.8.4",
+    "srvx": "^1.0.8",
     "tailwindcss": "^4.3.3",
     "three": "^0.184.0",
     "three-mesh-bvh": "^0.9.14",
@@ -106,7 +115,6 @@
     "@tailwindcss/typography": "^0.5.16",
     "@tanstack/devtools-event-client": "^0.5.1",
     "@tanstack/devtools-vite": "^0.8.6",
-    "@tanstack/eslint-config": "latest",
     "@tanstack/router-cli": "^1.132.0",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/react": "^16.3.0",
@@ -121,17 +129,15 @@
     "@types/screenfull": "^4.1.0",
     "@vitejs/plugin-react": "^6.0.1",
     "babel-plugin-react-compiler": "^1.0.0",
-    "eslint": "^9.20.0",
     "import": "^0.0.6",
     "jsdom": "^28.1.0",
-    "prettier": "^3.8.1",
     "sass-migrator": "^2.6.0",
     "tsx": "^4.23.15",
     "types-aframe-react": "^1.0.2",
-    "typescript": "^7.0.1-rc",
-    "vite": "^8.0.0",
+    "typescript": "^7.0.0",
+    "vite": "catalog:",
     "vite-plugin-svgr": "^5.2.0",
-    "vitest": "^5.0.0"
+    "vite-plus": "catalog:"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
@@ -139,5 +145,8 @@
       "lightningcss"
     ]
   },
-  "version": "0.0.0"
+  "version": "0.0.0",
+  "resolutions": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
+  }
 }

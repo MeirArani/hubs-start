@@ -1,17 +1,20 @@
-import { useRoom, useRoomState, useSessionEntity } from '#/routes/scratch';
+import { useEntityInstance, useRoom, useRoomState } from '#/core/colyseus';
+import { useSelector } from '@tanstack/react-store';
 import RemoteAvatar from './RemoteAvatar';
+import { store } from '#/store/store';
+import { socket } from '#/socket.client';
+import type { PlayerMetadata } from '#/colyseus/rooms/schema/HubRoomState';
 
 export default function RemoteAvatars({}: {}) {
-  const players = useRoomState((s: any) => s.playerIds) as string[];
   const { room } = useRoom();
+  const players = useRoomState((s: any) => s.playerIds) as Array<string>;
 
-  console.log(players);
   return (
     <>
       {players &&
         players
           .filter((player) => player != room?.sessionId)
-          .map((id) => <RemoteAvatar key={id} playerId={id} />)}
+          .map((player) => <RemoteAvatar key={player} playerId={player} />)}
     </>
   );
 }

@@ -1,9 +1,7 @@
 import { useState, useEffect } from 'react';
 
 export function useRoomPermissions() {
-  const [roomPermissions, setRoomPermissions] = useState(
-    window.APP.hub?.member_permissions,
-  );
+  const [roomPermissions, setRoomPermissions] = useState({ textChat: true });
 
   useEffect(() => {
     const onPermissionsUpdated = () => {

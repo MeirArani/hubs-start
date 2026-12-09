@@ -1,4 +1,5 @@
-import { schema, t, type SchemaType } from '@colyseus/schema';
+import { schema, t } from '@colyseus/schema';
+import type { SchemaType } from '@colyseus/schema';
 
 export const Player = schema(
   {
@@ -9,12 +10,12 @@ export const Player = schema(
     vy: t.float32().default(0),
     vz: t.float32().default(0),
     heading: t
-      .quantized({ min: -Math.PI, max: Math.PI, mode: 'wrap', bits: 16 })
+      .float32()
+      // .quantized({ min: -Math.PI, max: Math.PI, mode: 'wrap', bits: 16 })
       .default(0),
-    // jumpTime: t.uint32().default(0),
-    // holdingJump: t.boolean().default(false),
     jumping: t.boolean().default(false),
     grounded: t.boolean().default(false),
+    displayName: t.string().default('guest'),
   },
   'Player',
 );

@@ -24,6 +24,6 @@ export function useRole({
   // }, [scene, role, setHasRole, clientId]);
 
   // return hasRole;
-  console.log(role);
+  // console.log(role);
   return true;
 }

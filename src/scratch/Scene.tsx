@@ -1,34 +1,77 @@
-import {
-  useRapier,
-  type ColliderProps,
+import { useRapier, RigidBody } from '@react-three/rapier';
+import type {
   RapierRigidBody,
-  RigidBody,
+  RapierCollider,
+  ColliderProps,
 } from '@react-three/rapier';
 import { useRef, useEffect } from 'react';
+import type { Group, BufferGeometry, Material } from 'three';
 import { Matrix4, Vector3, Quaternion, Mesh, Euler } from 'three';
 import { mergeVertices } from 'three-stdlib';
 
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { ColliderDesc } from '@dimforge/rapier3d-compat';
 import { useLoader } from '@react-three/fiber';
-import { KeyboardControls } from '@react-three/drei';
-import { Avatar } from './Avatar';
-import RemoteAvatars from './RemoteAvatars';
+import {
+  useAttachAll,
+  useInput,
+  usePredict,
+  useRoom,
+  useSessionEntity,
+} from '#/core/colyseus';
+import { useCharacterController } from '#/hooks/useCharacterController';
+import { applyInput } from '../../server/src/shared/sim';
+import type { AvatarCommand } from '../../server/src/shared/sim';
+import AvatarManager from './AvatarManager';
 
+const mat = new Matrix4();
+const pos = new Vector3();
+const rot = new Quaternion();
+const scale = new Vector3();
 export default function Scene({ src }: { src: string }) {
-  const mat = new Matrix4();
-  const pos = new Vector3();
-  const rot = new Quaternion();
-  const scale = new Vector3();
-  const { world } = useRapier();
+  const { world, step } = useRapier();
   const rb = useRef<RapierRigidBody>(null);
 
+  const { room } = useRoom();
+  useAttachAll('players', {
+    mode: 'lerp',
+    fields: ['x', 'y', 'z', 'vx', 'vy', 'vz'],
+  });
+
+  useAttachAll('players', {
+    mode: 'extrapolate',
+    // maxExtrapolate: 150,
+    fields: ['heading'],
+    angle: true,
+  });
+
+  useEffect(() => {
+    import('@colyseus/sdk/debug');
+  });
+
+  const me = useSessionEntity('players');
+
+  const predict = usePredict();
+
   const gltf = useLoader(GLTFLoader, src);
+
+  const simRef = useRef<any>(null);
+  const characterRigidBody = useRef<RapierRigidBody>(null!);
+  const characterColliderRef = useRef<RapierCollider>(null!);
+  const groupRef = useRef<Group>(null);
+  const skin = useRef<Mesh<BufferGeometry, Material>>(null);
+  const controller = useCharacterController({
+    characterRigidBody,
+    characterColliderRef,
+    groupRef,
+    skin,
+  });
+  const input = useInput();
+
   gltf.scene.position.setY(-10);
   gltf.scene.updateMatrixWorld(true);
-
   const invertedParentMatrixWorld = gltf.scene.matrixWorld.clone().invert();
-  const childColliderProps: ColliderProps[] = [];
+  const childColliderProps: Array<ColliderProps> = [];
 
   useEffect(() => {
     if (!rb.current) return;
@@ -66,6 +109,7 @@ export default function Scene({ src }: { src: string }) {
           pos.z + data.offset.z * worldScale.z,
         ],
         scale: [worldScale.x, worldScale.y, worldScale.z],
+        collisionGroups: 0x0000ffff,
       };
 
       childColliderProps.push(props);
@@ -76,7 +120,7 @@ export default function Scene({ src }: { src: string }) {
       if (!rb.current) return;
       if (!rb.current.isValid()) return;
 
-      // @ts-ignore
+      // @ts-ignore rapier getting mad
       const desc = ColliderDesc['trimesh'](...scaledArgs);
       const collider = world.createCollider(desc, rb.current);
       collider.setTranslationWrtParent({ x: 0, y: -10, z: 0 });
@@ -84,31 +128,100 @@ export default function Scene({ src }: { src: string }) {
     });
   });
 
+  // Prepare Physics Networking
+  useEffect(() => {
+    console.log('Trying sim!');
+    if (!predict) return;
+    if (!input) return;
+    if (!controller.current) return;
+    if (!skin.current) return;
+    if (!characterRigidBody.current) return;
+    if (!room) return;
+    if (simRef.current) return;
+    simRef.current = predict.sim({
+      input,
+      warnOnDivergence: 0.5,
+      world: {
+        world,
+        step,
+        characterRigidBody: characterRigidBody.current,
+        controller: controller.current,
+        player: me,
+        skin: skin.current,
+      },
+      step: (ctx, w, cmd) => {
+        if (!w.player) return;
+        applyInput(
+          w.player,
+          // @ts-ignore
+          w.characterRigidBody,
+          w.controller,
+          cmd as AvatarCommand,
+          ctx.dt,
+        );
+
+        w.step(ctx.dt);
+
+        w.player.grounded = w.controller.computedGrounded();
+        if (w.player.grounded && w.player.vy < 0) {
+          w.player.jumping = false;
+          w.player.vy = -0.001;
+        }
+        w.skin.rotation.y = w.player.heading;
+        w.skin.updateMatrixWorld(true);
+      },
+      adopt: (w) => {
+        // Something wrong about how we adopt/reseed jump data
+        if (!w.player) return;
+        w.characterRigidBody.setTranslation(
+          { x: w.player.x, y: w.player.y, z: w.player.z },
+          true,
+        );
+        w.characterRigidBody
+          .collider(0)
+          .setTranslation({ x: w.player.x, y: w.player.y, z: w.player.z });
+        w.skin.rotation.y = w.player.heading;
+      },
+      pose: (w) => {
+        const t = w.characterRigidBody.translation();
+        return {
+          'player.x': t.x,
+          'player.y': t.y,
+          'player.z': t.z,
+          'player.heading:': w.skin.rotation.y,
+        };
+      },
+    });
+    return () => {
+      console.log('Disposing predict!');
+      // predict.dispose();
+      simRef.current = null;
+    };
+  }, [input, predict]);
+
   return (
     <>
-      <RigidBody colliders={false} type="fixed" ref={rb}>
+      <RigidBody
+        colliders={false}
+        type="fixed"
+        ref={rb}
+        collisionGroups={0x0000ffff}
+      >
         {<primitive object={gltf.scene} />}
       </RigidBody>
-      <KeyboardControls
-        map={[
-          { name: 'forward', keys: ['ArrowUp', 'w', 'W'] },
-          { name: 'backward', keys: ['ArrowDown', 's', 'S'] },
-          { name: 'left', keys: ['ArrowLeft', 'a', 'A'] },
-          { name: 'right', keys: ['ArrowRight', 'd', 'D'] },
-          { name: 'jump', keys: ['Space'] },
-          { name: 'sprint', keys: ['Shift'] },
-          { name: 'teleport', keys: ['t', 'T'] },
-        ]}
-      >
-        <Avatar />
-      </KeyboardControls>
-      <RemoteAvatars />
+      <AvatarManager
+        input={input}
+        skin={skin}
+        group={groupRef}
+        collider={characterColliderRef}
+        rb={characterRigidBody}
+      />
     </>
   );
 }
 
 function scaleArgs(
-  args: (number | ArrayLike<number> | { x: number; y: number; z: number })[],
+  args: Array<number | ArrayLike<number> | { x: number; y: number; z: number }>,
   scale: Vector3,
 ) {
   const newArgs = args.slice();

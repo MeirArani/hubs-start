@@ -9,41 +9,26 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as ZustandRouteImport } from './routes/zustand'
-import { Route as SigninRouteImport } from './routes/signin'
-import { Route as ScratchRouteImport } from './routes/scratch'
-import { Route as SandboxRouteImport } from './routes/sandbox'
-import { Route as ControllerRouteImport } from './routes/controller'
-import { Route as HubIdRouteImport } from './routes/$hubId'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ApiHubsRouteImport } from './routes/api/hubs'
-import { Route as HubIdProfileRouteImport } from './routes/$hubId.profile'
-import { Route as HubIdEntryRouteImport } from './routes/$hubId.entry'
+import { Route as HubIdRouteImport } from './routes/$hubId'
+import { Route as ChatRouteImport } from './routes/chat'
+import { Route as ControllerRouteImport } from './routes/controller'
+import { Route as SandboxRouteImport } from './routes/sandbox'
+import { Route as ScratchRouteImport } from './routes/scratch'
+import { Route as SigninRouteImport } from './routes/signin'
+import { Route as VoiceRouteImport } from './routes/voice'
+import { Route as ZustandRouteImport } from './routes/zustand'
 import { Route as HubIdAudioRouteImport } from './routes/$hubId.audio'
+import { Route as HubIdEntryRouteImport } from './routes/$hubId.entry'
+import { Route as HubIdProfileRouteImport } from './routes/$hubId.profile'
+import { Route as ApiChatRouteImport } from './routes/api/chat'
+import { Route as ApiConnectionDetailsRouteImport } from './routes/api/connection-details'
+import { Route as ApiHubsRouteImport } from './routes/api/hubs'
+import { Route as RoomsRoomNameRouteImport } from './routes/rooms.$roomName'
 
-const ZustandRoute = ZustandRouteImport.update({
-  id: '/zustand',
-  path: '/zustand',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SigninRoute = SigninRouteImport.update({
-  id: '/signin',
-  path: '/signin',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ScratchRoute = ScratchRouteImport.update({
-  id: '/scratch',
-  path: '/scratch',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SandboxRoute = SandboxRouteImport.update({
-  id: '/sandbox',
-  path: '/sandbox',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ControllerRoute = ControllerRouteImport.update({
-  id: '/controller',
-  path: '/controller',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HubIdRoute = HubIdRouteImport.update({
@@ -51,19 +36,44 @@ const HubIdRoute = HubIdRouteImport.update({
   path: '/$hubId',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const ChatRoute = ChatRouteImport.update({
+  id: '/chat',
+  path: '/chat',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiHubsRoute = ApiHubsRouteImport.update({
-  id: '/api/hubs',
-  path: '/api/hubs',
+const ControllerRoute = ControllerRouteImport.update({
+  id: '/controller',
+  path: '/controller',
   getParentRoute: () => rootRouteImport,
 } as any)
-const HubIdProfileRoute = HubIdProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
+const SandboxRoute = SandboxRouteImport.update({
+  id: '/sandbox',
+  path: '/sandbox',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScratchRoute = ScratchRouteImport.update({
+  id: '/scratch',
+  path: '/scratch',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SigninRoute = SigninRouteImport.update({
+  id: '/signin',
+  path: '/signin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VoiceRoute = VoiceRouteImport.update({
+  id: '/voice',
+  path: '/voice',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ZustandRoute = ZustandRouteImport.update({
+  id: '/zustand',
+  path: '/zustand',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HubIdAudioRoute = HubIdAudioRouteImport.update({
+  id: '/audio',
+  path: '/audio',
   getParentRoute: () => HubIdRoute,
 } as any)
 const HubIdEntryRoute = HubIdEntryRouteImport.update({
@@ -71,140 +81,167 @@ const HubIdEntryRoute = HubIdEntryRouteImport.update({
   path: '/entry',
   getParentRoute: () => HubIdRoute,
 } as any)
-const HubIdAudioRoute = HubIdAudioRouteImport.update({
-  id: '/audio',
-  path: '/audio',
+const HubIdProfileRoute = HubIdProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
   getParentRoute: () => HubIdRoute,
+} as any)
+const ApiChatRoute = ApiChatRouteImport.update({
+  id: '/api/chat',
+  path: '/api/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiConnectionDetailsRoute = ApiConnectionDetailsRouteImport.update({
+  id: '/api/connection-details',
+  path: '/api/connection-details',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiHubsRoute = ApiHubsRouteImport.update({
+  id: '/api/hubs',
+  path: '/api/hubs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoomsRoomNameRoute = RoomsRoomNameRouteImport.update({
+  id: '/rooms/$roomName',
+  path: '/rooms/$roomName',
+  getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$hubId': typeof HubIdRouteWithChildren
+  '/chat': typeof ChatRoute
   '/controller': typeof ControllerRoute
   '/sandbox': typeof SandboxRoute
   '/scratch': typeof ScratchRoute
   '/signin': typeof SigninRoute
+  '/voice': typeof VoiceRoute
   '/zustand': typeof ZustandRoute
   '/$hubId/audio': typeof HubIdAudioRoute
   '/$hubId/entry': typeof HubIdEntryRoute
   '/$hubId/profile': typeof HubIdProfileRoute
+  '/api/chat': typeof ApiChatRoute
+  '/api/connection-details': typeof ApiConnectionDetailsRoute
   '/api/hubs': typeof ApiHubsRoute
+  '/rooms/$roomName': typeof RoomsRoomNameRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$hubId': typeof HubIdRouteWithChildren
+  '/chat': typeof ChatRoute
   '/controller': typeof ControllerRoute
   '/sandbox': typeof SandboxRoute
   '/scratch': typeof ScratchRoute
   '/signin': typeof SigninRoute
+  '/voice': typeof VoiceRoute
   '/zustand': typeof ZustandRoute
   '/$hubId/audio': typeof HubIdAudioRoute
   '/$hubId/entry': typeof HubIdEntryRoute
   '/$hubId/profile': typeof HubIdProfileRoute
+  '/api/chat': typeof ApiChatRoute
+  '/api/connection-details': typeof ApiConnectionDetailsRoute
   '/api/hubs': typeof ApiHubsRoute
+  '/rooms/$roomName': typeof RoomsRoomNameRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$hubId': typeof HubIdRouteWithChildren
+  '/chat': typeof ChatRoute
   '/controller': typeof ControllerRoute
   '/sandbox': typeof SandboxRoute
   '/scratch': typeof ScratchRoute
   '/signin': typeof SigninRoute
+  '/voice': typeof VoiceRoute
   '/zustand': typeof ZustandRoute
   '/$hubId/audio': typeof HubIdAudioRoute
   '/$hubId/entry': typeof HubIdEntryRoute
   '/$hubId/profile': typeof HubIdProfileRoute
+  '/api/chat': typeof ApiChatRoute
+  '/api/connection-details': typeof ApiConnectionDetailsRoute
   '/api/hubs': typeof ApiHubsRoute
+  '/rooms/$roomName': typeof RoomsRoomNameRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/$hubId'
+    | '/chat'
     | '/controller'
     | '/sandbox'
     | '/scratch'
     | '/signin'
+    | '/voice'
     | '/zustand'
     | '/$hubId/audio'
     | '/$hubId/entry'
     | '/$hubId/profile'
+    | '/api/chat'
+    | '/api/connection-details'
     | '/api/hubs'
+    | '/rooms/$roomName'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/$hubId'
+    | '/chat'
     | '/controller'
     | '/sandbox'
     | '/scratch'
     | '/signin'
+    | '/voice'
     | '/zustand'
     | '/$hubId/audio'
     | '/$hubId/entry'
     | '/$hubId/profile'
+    | '/api/chat'
+    | '/api/connection-details'
     | '/api/hubs'
+    | '/rooms/$roomName'
   id:
     | '__root__'
     | '/'
     | '/$hubId'
+    | '/chat'
     | '/controller'
     | '/sandbox'
     | '/scratch'
     | '/signin'
+    | '/voice'
     | '/zustand'
     | '/$hubId/audio'
     | '/$hubId/entry'
     | '/$hubId/profile'
+    | '/api/chat'
+    | '/api/connection-details'
     | '/api/hubs'
+    | '/rooms/$roomName'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   HubIdRoute: typeof HubIdRouteWithChildren
+  ChatRoute: typeof ChatRoute
   ControllerRoute: typeof ControllerRoute
   SandboxRoute: typeof SandboxRoute
   ScratchRoute: typeof ScratchRoute
   SigninRoute: typeof SigninRoute
+  VoiceRoute: typeof VoiceRoute
   ZustandRoute: typeof ZustandRoute
+  ApiChatRoute: typeof ApiChatRoute
+  ApiConnectionDetailsRoute: typeof ApiConnectionDetailsRoute
   ApiHubsRoute: typeof ApiHubsRoute
+  RoomsRoomNameRoute: typeof RoomsRoomNameRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/zustand': {
-      id: '/zustand'
-      path: '/zustand'
-      fullPath: '/zustand'
-      preLoaderRoute: typeof ZustandRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/signin': {
-      id: '/signin'
-      path: '/signin'
-      fullPath: '/signin'
-      preLoaderRoute: typeof SigninRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/scratch': {
-      id: '/scratch'
-      path: '/scratch'
-      fullPath: '/scratch'
-      preLoaderRoute: typeof ScratchRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sandbox': {
-      id: '/sandbox'
-      path: '/sandbox'
-      fullPath: '/sandbox'
-      preLoaderRoute: typeof SandboxRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/controller': {
-      id: '/controller'
-      path: '/controller'
-      fullPath: '/controller'
-      preLoaderRoute: typeof ControllerRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/$hubId': {
@@ -214,25 +251,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HubIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/chat': {
+      id: '/chat'
+      path: '/chat'
+      fullPath: '/chat'
+      preLoaderRoute: typeof ChatRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/hubs': {
-      id: '/api/hubs'
-      path: '/api/hubs'
-      fullPath: '/api/hubs'
-      preLoaderRoute: typeof ApiHubsRouteImport
+    '/controller': {
+      id: '/controller'
+      path: '/controller'
+      fullPath: '/controller'
+      preLoaderRoute: typeof ControllerRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/$hubId/profile': {
-      id: '/$hubId/profile'
-      path: '/profile'
-      fullPath: '/$hubId/profile'
-      preLoaderRoute: typeof HubIdProfileRouteImport
+    '/sandbox': {
+      id: '/sandbox'
+      path: '/sandbox'
+      fullPath: '/sandbox'
+      preLoaderRoute: typeof SandboxRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/scratch': {
+      id: '/scratch'
+      path: '/scratch'
+      fullPath: '/scratch'
+      preLoaderRoute: typeof ScratchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/signin': {
+      id: '/signin'
+      path: '/signin'
+      fullPath: '/signin'
+      preLoaderRoute: typeof SigninRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/voice': {
+      id: '/voice'
+      path: '/voice'
+      fullPath: '/voice'
+      preLoaderRoute: typeof VoiceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/zustand': {
+      id: '/zustand'
+      path: '/zustand'
+      fullPath: '/zustand'
+      preLoaderRoute: typeof ZustandRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$hubId/audio': {
+      id: '/$hubId/audio'
+      path: '/audio'
+      fullPath: '/$hubId/audio'
+      preLoaderRoute: typeof HubIdAudioRouteImport
       parentRoute: typeof HubIdRoute
     }
     '/$hubId/entry': {
@@ -242,12 +314,40 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HubIdEntryRouteImport
       parentRoute: typeof HubIdRoute
     }
-    '/$hubId/audio': {
-      id: '/$hubId/audio'
-      path: '/audio'
-      fullPath: '/$hubId/audio'
-      preLoaderRoute: typeof HubIdAudioRouteImport
+    '/$hubId/profile': {
+      id: '/$hubId/profile'
+      path: '/profile'
+      fullPath: '/$hubId/profile'
+      preLoaderRoute: typeof HubIdProfileRouteImport
       parentRoute: typeof HubIdRoute
+    }
+    '/api/chat': {
+      id: '/api/chat'
+      path: '/api/chat'
+      fullPath: '/api/chat'
+      preLoaderRoute: typeof ApiChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/connection-details': {
+      id: '/api/connection-details'
+      path: '/api/connection-details'
+      fullPath: '/api/connection-details'
+      preLoaderRoute: typeof ApiConnectionDetailsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/hubs': {
+      id: '/api/hubs'
+      path: '/api/hubs'
+      fullPath: '/api/hubs'
+      preLoaderRoute: typeof ApiHubsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rooms/$roomName': {
+      id: '/rooms/$roomName'
+      path: '/rooms/$roomName'
+      fullPath: '/rooms/$roomName'
+      preLoaderRoute: typeof RoomsRoomNameRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }
@@ -269,12 +369,17 @@ const HubIdRouteWithChildren = HubIdRoute._addFileChildren(HubIdRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   HubIdRoute: HubIdRouteWithChildren,
+  ChatRoute: ChatRoute,
   ControllerRoute: ControllerRoute,
   SandboxRoute: SandboxRoute,
   ScratchRoute: ScratchRoute,
   SigninRoute: SigninRoute,
+  VoiceRoute: VoiceRoute,
   ZustandRoute: ZustandRoute,
+  ApiChatRoute: ApiChatRoute,
+  ApiConnectionDetailsRoute: ApiConnectionDetailsRoute,
   ApiHubsRoute: ApiHubsRoute,
+  RoomsRoomNameRoute: RoomsRoomNameRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

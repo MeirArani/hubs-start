@@ -1,7 +1,7 @@
-import { Room, Client, CloseCode } from 'colyseus';
+import type { Client, CloseCode, StepContext } from 'colyseus';
+import { Room } from 'colyseus';
 import { HubRoomState, Player } from './schema/HubRoomState.js';
 import { AvatarInput } from '../AvatarInput.js';
-import { StepContext } from 'colyseus';
 import { applyInput } from '../shared/sim.js';
 import Rapier, { ColliderDesc } from '@dimforge/rapier3d-compat';
 import { DEG2RAD } from 'three/src/math/MathUtils.js';
@@ -16,7 +16,9 @@ import {
   TextureLoader,
 } from 'node-three-gltf';
 
-interface HubMetadata {}
+interface HubMetadata {
+  roomId: string;
+}
 
 interface HubClient extends Client {
   messages: {};
@@ -49,8 +51,8 @@ export class HubsRoom extends Room<{
   private world!: Rapier.World;
   private bodies: Map<string, Rapier.RigidBody> = new Map();
   private colliders: Map<string, Rapier.Collider> = new Map();
-  private sceneColliders: Rapier.Collider[] = [];
-  private sceneRigidBodies: Rapier.RigidBody[] = [];
+  private sceneColliders: Array<Rapier.Collider> = [];
+  private sceneRigidBodies: Array<Rapier.RigidBody> = [];
   private controllers: Map<string, Rapier.KinematicCharacterController> =
     new Map();
 
@@ -66,13 +68,20 @@ export class HubsRoom extends Room<{
 
   messages = {};
 
-  async onCreate(options: any) {
-    console.log('attmpted creation');
+  async onCreate(options: { roomId: string }) {
+    console.log(`Trying to create room ${options.roomId}`);
+    this.roomId = options.roomId || 'forgotten_room';
+
+    await this.setMatchmaking({
+      metadata: { roomId: this.roomId },
+      private: false,
+    });
+
     await Rapier.init();
     this.world = new Rapier.World({ x: 0, y: -9.81, z: 0 });
     this.world.timestep = 1 / TickRate;
     this.rewind.attachAll(this.state.players, {
-      fields: ['x', 'y', 'z', 'vx', 'vy', 'vz'],
+      fields: ['x', 'y', 'z', 'vx', 'vy', 'vz', 'heading'],
     });
     this.setFixedTimestep((ctx) => this.step(ctx), TickRate);
     this.loadScene('http://localhost:3000/ChaoSkyless.glb');
@@ -121,6 +130,7 @@ export class HubsRoom extends Room<{
       }
 
       const desc = ColliderDesc['trimesh'](verts, index);
+      desc.setCollisionGroups(0x0000ffff);
       const collider = this.world.createCollider(desc, rb);
 
       // set starting info
@@ -192,6 +202,8 @@ export class HubsRoom extends Room<{
       PlayerHeight,
       PlayerRadius,
     );
+
+    colliderDesc.setCollisionGroups(0x00010000);
 
     const collider = this.world.createCollider(colliderDesc, rb);
     this.colliders.set(sid, collider);

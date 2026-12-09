@@ -1,55 +1,85 @@
-import {
-  useRapier,
-  RapierRigidBody,
-  RigidBody,
-  RapierCollider,
-  CapsuleCollider,
-} from '@react-three/rapier';
-import { useRef, useEffect } from 'react';
-import { Vector3, Group, Mesh, BufferGeometry, Material } from 'three';
+import type { RapierRigidBody, RapierCollider } from '@react-three/rapier';
+import { RigidBody, CapsuleCollider } from '@react-three/rapier';
+import { useMemo } from 'react';
+import type { RefObject } from 'react';
+import type { Group, Mesh, BufferGeometry, Material, SkinnedMesh } from 'three';
+import { DoubleSide } from 'three';
 import { avatarControls, setAvatarControls } from '#/avatarControls';
 
-import { useFrame, type ThreeElements } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import type { ThreeElements } from '@react-three/fiber';
 import {
-  Capsule,
+  Billboard,
   PerspectiveCamera,
+  Text,
+  useGLTF,
   useKeyboardControls,
 } from '@react-three/drei';
 import {
-  useInput,
-  usePredict,
   usePredictLoop,
   useRoom,
+  useRoomState,
   useSessionEntity,
-} from '#/routes/scratch';
-import { applyInput, type AvatarCommand } from '../../server/src/shared/sim';
-import { useCharacterController } from '#/hooks/useCharacterController';
+} from '#/core/colyseus';
 import { useInputBuffer } from '@colyseus/react';
+import { SkeletonUtils } from 'three-stdlib';
+import type { InputHandle } from '@colyseus/sdk';
+import { Leva } from 'leva';
+import { useSelector } from '@tanstack/react-store';
+import { store } from '#/store/store';
 
 const NORMAL_FOV = 80;
 const SPRINT_FOV = 105;
 
-export function Avatar(props: ThreeElements['group']) {
-  const characterRigidBody = useRef<RapierRigidBody>(null!);
-  const characterColliderRef = useRef<RapierCollider>(null!);
-  const groupRef = useRef<Group>(null);
-  const skin = useRef<Mesh<BufferGeometry, Material>>(null);
+export interface AvatarProps {
+  input: InputHandle | undefined;
+  skin: RefObject<Mesh<BufferGeometry, Material> | null> | undefined;
+  group: RefObject<Group | null> | undefined;
+  collider: RefObject<RapierCollider> | undefined;
+  rb: RefObject<RapierRigidBody> | undefined;
+  // userData: { username: string };
+}
+
+export function Avatar({
+  input,
+  collider,
+  rb,
+  group,
+  skin,
+  ...rest
+}: AvatarProps & ThreeElements['group']) {
   const [, getKeyboardControls] = useKeyboardControls();
   const jumpBuffer = useInputBuffer();
-
-  const controller = useCharacterController({
-    characterRigidBody,
-    characterColliderRef,
-    groupRef,
-    skin,
-  });
-
-  const { world, step } = useRapier();
-  const predict = usePredict();
-  const simRef = useRef<any>(null);
-  const input = useInput();
   const { room } = useRoom();
-  const me = useSessionEntity('players');
+  if (!room) return <></>;
+
+  const metadata = useRoomState((state) =>
+    state.playerMetadata.get(room.sessionId),
+  );
+
+  console.log(useRoomState((state) => state.playerMetadata));
+
+  const gltf = useGLTF('/avatar.glb');
+  // Thanks to cloning being required, we have to do some sneaky stuff
+  // Can't use the regular .clone() if there's a skinned mesh
+  // Also can't use the <Clone/> drei component thanks to weird matrix lock-ups with rapierJS
+  // So we make our own custom clone
+  const avatar = useMemo(() => SkeletonUtils.clone(gltf.scene), [gltf]);
+  const rightHand = (avatar.children[0] as SkinnedMesh).skeleton.getBoneByName(
+    'RightHand',
+  );
+  const leftHand = (avatar.children[0] as SkinnedMesh).skeleton.getBoneByName(
+    'LeftHand',
+  );
+  if (rightHand) {
+    rightHand.position.x = -0.25;
+    rightHand.position.y = -0.25;
+  }
+  if (leftHand) {
+    leftHand.position.x = 0.25;
+    leftHand.position.y = -0.25;
+  }
+
   const drive = usePredictLoop(
     (steps) => {
       if (!input) return;
@@ -68,80 +98,12 @@ export function Avatar(props: ThreeElements['group']) {
     { external: true },
   );
 
-  useEffect(() => {
-    if (!predict) return;
-    if (!input) return;
-    if (!controller.current) return;
-    if (!skin.current) return;
-    if (!characterRigidBody.current) return;
-    if (!room) return;
-    if (simRef.current) return;
-
-    simRef.current = predict.sim({
-      input,
-      warnOnDivergence: 0.5,
-      world: {
-        world,
-        step,
-        characterRigidBody: characterRigidBody.current,
-        controller: controller.current,
-        player: me,
-        skin: skin.current,
-      },
-      step: (ctx, w, cmd) => {
-        if (!w.player) return;
-        applyInput(
-          w.player,
-          // @ts-ignore
-          w.characterRigidBody,
-          w.controller,
-          cmd as AvatarCommand,
-          ctx.dt,
-        );
-
-        w.step(ctx.dt);
-
-        w.player.grounded = w.controller.computedGrounded();
-        if (w.player.grounded && w.player.vy < 0) {
-          w.player.jumping = false;
-          w.player.vy = -0.001;
-        }
-        w.skin.rotation.y = w.player.heading;
-      },
-      adopt: (w) => {
-        // Something wrong about how we adopt/reseed jump data
-        if (!me || !w.player) return;
-        w.characterRigidBody.setTranslation(
-          { x: w.player.x, y: w.player.y, z: w.player.z },
-          true,
-        );
-        w.characterRigidBody
-          .collider(0)
-          .setTranslation({ x: w.player.x, y: w.player.y, z: w.player.z });
-      },
-      pose: (w) => {
-        const t = w.characterRigidBody.translation();
-        return {
-          'player.x': t.x,
-          'player.y': t.y,
-          'player.z': t.z,
-          'player.heading:': w.skin.rotation.y,
-        };
-      },
-    });
-
-    return () => {
-      predict.dispose();
-    };
-  }, [predict]);
-
   // Read and send Inputs
   useFrame((state) => {
     const { forward, backward, left, right, jump, sprint } =
       getKeyboardControls();
     if (jump) jumpBuffer.press();
     const camRot = state.camera.rotation;
-
     setAvatarControls({
       forward,
       backward,
@@ -155,22 +117,33 @@ export function Avatar(props: ThreeElements['group']) {
     });
     drive();
   }, -1);
-  console.log('Re-render');
   return (
     <>
-      <group ref={groupRef}>
+      <group ref={group}>
         <RigidBody
-          {...props}
-          ref={characterRigidBody}
+          {...rest}
+          ref={rb}
           colliders={false}
           type="kinematicPosition"
           enabledRotations={[false, false, false]}
+          collisionGroups={0x00010000}
         >
-          <Capsule ref={skin} args={[0.5, 1.6]} position-y={0.2}>
-            <arrowHelper
-              args={[new Vector3(0, 0, 1), undefined, 1.5, undefined, 1, 0.25]}
-            />
-          </Capsule>
+          <primitive object={avatar} ref={skin} scale={2}>
+            <mesh position-y={1}>
+              <planeGeometry args={[0.75, 0.33]} />
+              <meshStandardMaterial
+                color={'black'}
+                side={DoubleSide}
+                transparent
+                opacity={0.0}
+              />
+            </mesh>
+          </primitive>
+          <Billboard position-y={1.9}>
+            <Text fontSize={0.3} outlineWidth={0.03}>
+              {metadata?.displayName || ''}
+            </Text>
+          </Billboard>
           <PerspectiveCamera
             makeDefault
             fov={NORMAL_FOV}
@@ -178,9 +151,10 @@ export function Avatar(props: ThreeElements['group']) {
             position-z={4}
           ></PerspectiveCamera>
           <meshBasicMaterial color={'red'} />
-          <CapsuleCollider ref={characterColliderRef} args={[1, 0.5]} />
+          <CapsuleCollider ref={collider} args={[1, 0.5]} />
         </RigidBody>
       </group>
+      <Leva hidden />
     </>
   );
 }

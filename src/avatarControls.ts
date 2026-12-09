@@ -19,9 +19,9 @@ export function setAvatarControls({
   sprint = false,
   jump = false,
   heading = 0,
-  camTheta = 0,
-  camPhi = 0,
-  camGamma = 0,
+  camTheta,
+  camPhi,
+  camGamma,
 }: {
   forward?: boolean;
   backward?: boolean;

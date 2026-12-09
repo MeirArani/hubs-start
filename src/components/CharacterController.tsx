@@ -1,32 +1,25 @@
-import { useFrame, useThree, type ThreeElements } from '@react-three/fiber';
-import {
-  CapsuleCollider,
-  RapierCollider,
-  RapierRigidBody,
-  RigidBody,
-  useRapier,
-} from '@react-three/rapier';
-import { useEffect, useMemo, useRef, type RefObject } from 'react';
+import { useFrame, useThree } from '@react-three/fiber';
+import type { ThreeElements } from '@react-three/fiber';
+import type { RapierCollider, RapierRigidBody } from '@react-three/rapier';
+import { CapsuleCollider, RigidBody, useRapier } from '@react-three/rapier';
+import { useEffect, useMemo, useRef } from 'react';
+import type { RefObject } from 'react';
 import {
   Capsule,
   PerspectiveCamera,
   useKeyboardControls,
 } from '@react-three/drei';
-import { useControls as useLevaControls } from 'leva';
+import { Leva, useControls as useLevaControls } from 'leva';
+import type { Group, Mesh, BufferGeometry, Material, Camera } from 'three';
 import {
   MathUtils,
   Vector3,
   PerspectiveCamera as ThreePerspectiveCamera,
-  Group,
-  Mesh,
-  BufferGeometry,
   Float32BufferAttribute,
-  Material,
   Quaternion,
-  Camera,
 } from 'three';
 import { DEG2RAD } from 'three/src/math/MathUtils.js';
-import { type Line2 } from 'three-stdlib';
+import type { Line2 } from 'three-stdlib';
 import {
   useInput,
   usePredict,
@@ -34,7 +27,8 @@ import {
   useReconciler,
   useRoom,
 } from '#/routes/sandbox';
-import { applyInput, type AvatarCommand } from '../../server/src/shared/sim';
+import { applyInput } from '../../server/src/shared/sim';
+import type { AvatarCommand } from '../../server/src/shared/sim';
 import { avatarControls, setAvatarControls } from '#/avatarControls';
 
 const inputDir = new Vector3();
@@ -208,7 +202,6 @@ export function useCharacterController({
       skinForward.copy(Forward).applyQuaternion(skin.current.quaternion);
       const angle = Math.atan2(inputDir.x, inputDir.z);
       const q = new Quaternion().setFromAxisAngle(skin.current.up, angle);
-      console.log(angle);
       skin.current.quaternion.slerp(q, 0.15);
     }
 
@@ -392,9 +385,9 @@ export function Player(props: ThreeElements['group']) {
     });
     drive(state.camera);
   }, -1);
-  console.log('Re-render');
   return (
     <>
+      <Leva hidden></Leva>
       <group ref={groupRef}>
         <RigidBody
           {...props}

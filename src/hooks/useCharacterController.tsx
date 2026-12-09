@@ -1,18 +1,13 @@
 import { useKeyboardControls } from '@react-three/drei';
 import { useThree, useFrame } from '@react-three/fiber';
-import {
-  RapierRigidBody,
-  RapierCollider,
-  useRapier,
-} from '@react-three/rapier';
-import { type RefObject, useRef, useMemo, useEffect } from 'react';
+import type { RapierRigidBody, RapierCollider } from '@react-three/rapier';
+import { useRapier } from '@react-three/rapier';
+import { useRef, useMemo, useEffect } from 'react';
+import type { RefObject } from 'react';
+import type { Group, Mesh, BufferGeometry, Material } from 'three';
 import {
   Vector3,
-  Group,
-  Mesh,
-  BufferGeometry,
   PerspectiveCamera as ThreePerspectiveCamera,
-  Material,
   Quaternion,
   MathUtils,
 } from 'three';
@@ -50,7 +45,7 @@ export function useCharacterController({
     ReturnType<typeof rapier.world.createCharacterController>
   >(null!);
 
-  const [, getKeyboardControls] = useKeyboardControls();
+  // const [, getKeyboardControls] = useKeyboardControls();
 
   const {
     applyImpulsesToDynamicBodies,

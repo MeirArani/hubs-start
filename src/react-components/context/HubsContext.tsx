@@ -1,8 +1,13 @@
 import HubChannel from '#/core/hub-channel';
 import { createContext } from 'react';
+import type { ReactNode } from 'react';
 import { DummyPermissions } from '#/utils/dummy';
 import type { Scene } from 'aframe';
 import type { Hub } from '#/core/hub';
+import { useRoom, useRoomState, useSessionEntity } from '#/core/colyseus';
+import { useSelector } from '@tanstack/react-store';
+import { store } from '#/store/store';
+
 export interface HubContextParams {
   hub: Hub;
   hubChannel: HubChannel;
@@ -32,3 +37,26 @@ export const HubContext = createContext<HubContextParams>({
   hubChannel: new HubChannel('test'),
   scene: null,
 });
+
+export default function HubProvider({
+  hub,
+  hubChannel,
+  scene,
+  children,
+}: HubContextParams & { children: ReactNode }) {
+  // const me = useSessionEntity('playerMetadata');
+  // const players = useRoomState((state) => state.playerMetadata);
+  // useSelector(store, (state) => ({...state, remoteProfiles: {}}))
+
+  return (
+    <HubContext
+      value={{
+        hub,
+        hubChannel,
+        scene,
+      }}
+    >
+      {children}
+    </HubContext>
+  );
+}
