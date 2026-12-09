@@ -10,16 +10,9 @@ import { AvatarInput } from '../AvatarInput.js';
 import { applyInput } from '../shared/sim.js';
 import Rapier, { ColliderDesc } from '@dimforge/rapier3d-compat';
 import { DEG2RAD } from 'three/src/math/MathUtils.js';
-import { Euler, Matrix4, Mesh, Quaternion, Vector3 } from 'three';
-import {
-  DRACOLoader,
-  FileLoader,
-  GLTFExporter,
-  GLTFLoader,
-  ImageLoader,
-  loadGltf,
-  TextureLoader,
-} from 'node-three-gltf';
+import { Matrix4, Mesh, Quaternion, Vector3 } from 'three';
+import { DRACOLoader, GLTFLoader } from 'node-three-gltf';
+import { mergeVertices } from 'three-stdlib';
 
 interface HubMetadata {
   roomId: string;
@@ -120,7 +113,7 @@ export class HubsRoom extends Room<{
       fields: ['x', 'y', 'z', 'vx', 'vy', 'vz', 'heading'],
     });
     this.setFixedTimestep((ctx) => this.step(ctx), TickRate);
-    this.loadScene('http://localhost:3000/ChaoSkyless.glb');
+    void this.loadScene('http://localhost:3000/ChaoSkyless.glb');
   }
 
   async loadScene(src: string) {
@@ -183,17 +176,19 @@ export class HubsRoom extends Room<{
 
   // CHECK: POSITION VALUES ARE DEAD WRONG!
   step(ctx: StepContext) {
-    for (const [sid, player] of this.state.players) {
+    for (const [sid, _player] of this.state.players) {
       const rb = this.bodies.get(sid);
       const kc = this.controllers.get(sid);
       const cmd = this.inputs.get(sid).next();
       const avatarPose = this.state.players.get(sid);
-      if (cmd && kc && avatarPose) applyInput(avatarPose, rb, kc, cmd, ctx.dt);
+      if (cmd && kc && avatarPose && rb)
+        applyInput(avatarPose, rb, kc, cmd, ctx.dt);
     }
     this.world.step();
 
     for (const [sid, player] of this.state.players) {
       const kc = this.controllers.get(sid);
+      if (!kc) return;
       player.grounded = kc.computedGrounded();
       if (player.grounded && player.vy < 0) {
         player.vy = -0.001;
@@ -202,6 +197,8 @@ export class HubsRoom extends Room<{
     }
   }
 
+  // @ts-ignore should we remove options?
+  // oxlint-disable-next-line no-unused-vars
   onJoin(client: Client, options: any) {
     /**
      * Called when a client joins the room.
@@ -213,11 +210,11 @@ export class HubsRoom extends Room<{
 
     const rb = this.createPlayer(client.sessionId);
     this.bodies.set(client.sessionId, rb);
-    const controller = this.createController(client.sessionId);
+    const controller = this.createController();
     this.controllers.set(client.sessionId, controller);
   }
 
-  createController(sid: string) {
+  createController() {
     const controller =
       this.world.createCharacterController(CharacterShapeOffset);
     controller.enableAutostep(MaxStepHeight, MinStepWidth, IncludeDynamic);
@@ -283,9 +280,7 @@ export class HubsRoom extends Room<{
      */
     console.log('room', this.roomId, 'disposing...');
     this.sceneColliders.forEach((collider) => {
-      if (this.world.getCollider(collider.handle)) {
-        this.world.removeCollider(collider, false);
-      }
+      this.world.removeCollider(collider, false);
     });
     this.sceneColliders.length = 0;
   }

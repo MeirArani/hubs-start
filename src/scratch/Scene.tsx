@@ -23,6 +23,9 @@ import { useCharacterController } from '#/hooks/useCharacterController';
 import { applyInput } from '../../server/src/shared/sim';
 import type { AvatarCommand } from '../../server/src/shared/sim';
 import AvatarManager from './AvatarManager';
+import { useSelector } from '@tanstack/react-store';
+import { store } from '#/store/store';
+import { PointerLockControls } from '@react-three/drei';
 
 const mat = new Matrix4();
 const pos = new Vector3();
@@ -46,7 +49,7 @@ export default function Scene({ src }: { src: string }) {
   });
 
   useEffect(() => {
-    import('@colyseus/sdk/debug');
+    void import('@colyseus/sdk/debug');
   });
 
   const me = useSessionEntity('players');
@@ -133,8 +136,10 @@ export default function Scene({ src }: { src: string }) {
     console.log('Trying sim!');
     if (!predict) return;
     if (!input) return;
+    // oxlint-disable-next-line typescript/no-unnecessary-condition
     if (!controller.current) return;
     if (!skin.current) return;
+    // oxlint-disable-next-line typescript/no-unnecessary-condition
     if (!characterRigidBody.current) return;
     if (!room) return;
     if (simRef.current) return;
@@ -152,8 +157,9 @@ export default function Scene({ src }: { src: string }) {
       step: (ctx, w, cmd) => {
         if (!w.player) return;
         applyInput(
+          // @ts-ignore and these too
           w.player,
-          // @ts-ignore
+          // @ts-ignore need to fix these issues
           w.characterRigidBody,
           w.controller,
           cmd as AvatarCommand,
@@ -222,21 +228,21 @@ export default function Scene({ src }: { src: string }) {
 
 function scaleArgs(
   args: Array<number | ArrayLike<number> | { x: number; y: number; z: number }>,
-  scale: Vector3,
+  newScale: Vector3,
 ) {
   const newArgs = args.slice();
 
-  newArgs[0] = scaleVertices(newArgs[0] as ArrayLike<number>, scale);
+  newArgs[0] = scaleVertices(newArgs[0] as ArrayLike<number>, newScale);
   return newArgs;
 }
 
-function scaleVertices(vertices: ArrayLike<number>, scale: Vector3) {
+function scaleVertices(vertices: ArrayLike<number>, newScale: Vector3) {
   const scaledVerts = Array.from(vertices);
 
   for (let i = 0; i < vertices.length / 3; i++) {
-    scaledVerts[i * 3] *= scale.x;
-    scaledVerts[i * 3 + 1] *= scale.y;
-    scaledVerts[i * 3 + 2] *= scale.z;
+    scaledVerts[i * 3] *= newScale.x;
+    scaledVerts[i * 3 + 1] *= newScale.y;
+    scaledVerts[i * 3 + 2] *= newScale.z;
   }
 
   return scaledVerts;

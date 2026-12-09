@@ -6,5 +6,5 @@ export const Route = createFileRoute('/rooms/$roomName')({
 
 function RouteComponent() {
   const { roomName } = Route.useParams();
-  return <div>Hello "/rooms/$roomName"!</div>;
+  return <div>Hello "/rooms/{roomName}"!</div>;
 }

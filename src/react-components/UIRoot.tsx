@@ -510,6 +510,13 @@ export default function UIRoot(props: UIRootProps) {
                               }
                               scene={scene!}
                               onClose={() => {
+                                store.setState((s) => ({
+                                  ...s,
+                                  activity: {
+                                    ...s.activity,
+                                    chatActive: false,
+                                  },
+                                }));
                                 dispatchState({ type: 'setSidebar', id: null });
                               }}
                               autoFocus={state.chatAutofocus}
@@ -562,7 +569,7 @@ export default function UIRoot(props: UIRootProps) {
                       }}
                     /> */}
                         <ChatToolbarButton
-                          onClick={() =>
+                          onClick={() => {
                             dispatchState({
                               type: 'toggleSidebar',
                               id: 'chat',
@@ -570,8 +577,8 @@ export default function UIRoot(props: UIRootProps) {
                                 chatPrefix: '',
                                 chatAutofocus: false,
                               },
-                            })
-                          }
+                            });
+                          }}
                           selected={state.sidebarId === 'chat'}
                         />
                       </>

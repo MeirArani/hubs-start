@@ -13,7 +13,7 @@ import MicrophoneMutedIcon from '#/react-components/icons/MicrophoneMuted.svg?re
 import VolumeLevelBar from '#/react-components/misc/VolumeLevelBar';
 import ToolTip from '#/react-components/layout/ToolTip';
 import ToggleInput from '#/react-components/input/ToggleInput';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { store } from '#/store/store';
 import InfoIcon from '@/react-components/icons/Info.svg?react';
 import SelectInputField from '#/react-components/input/SelectInputField';
@@ -195,7 +195,17 @@ function RouteComponent() {
             )}
           </div>
         </div>
-        <Button preset="primary" onClick={() => navigate({ to: '/$hubId' })}>
+        <Button
+          id="EntryButton"
+          preset="primary"
+          onClick={() => {
+            store.setState((state) => ({
+              ...state,
+              preferences: { ...state.preferences, micMuteOnEntry: true },
+            }));
+            void navigate({ to: '/$hubId' });
+          }}
+        >
           {m['mic-setup-modal.enter-room-button']()}
         </Button>
       </Column>

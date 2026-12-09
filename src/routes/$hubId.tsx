@@ -1,8 +1,4 @@
-import {
-  ClientOnly,
-  createFileRoute,
-  useNavigate,
-} from '@tanstack/react-router';
+import { ClientOnly, createFileRoute } from '@tanstack/react-router';
 import { ThemeProvider } from '#/react-components/styles/theme';
 import UIRoot from '#/react-components/UIRoot';
 import HubChannel from '#/core/hub-channel';
@@ -12,7 +8,7 @@ import { Suspense } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { HubContext } from '#/react-components/context/HubsContext';
 import type { Hub } from '#/core/hub';
-import { Environment, Html, useProgress } from '@react-three/drei';
+import { Environment, PointerLockControls } from '@react-three/drei';
 import { z } from 'zod';
 import { zodValidator } from '@tanstack/zod-adapter';
 import type { HubRoomState } from '../../server/src/rooms/schema/HubRoomState';
@@ -20,8 +16,6 @@ import { Physics } from '@react-three/rapier';
 import Scene from '#/scratch/Scene';
 import { client, RoomProvider } from '#/core/colyseus';
 import ConnectionManager from '#/components/ConnectionManager';
-import { useSelector } from '@tanstack/react-store';
-import { store } from '#/store/store';
 
 const HubSearchParams = z.object({
   hub_invite_id: z.string().optional().catch(''),
@@ -82,6 +76,7 @@ function RouteComponent() {
   return (
     <ClientOnly>
       <RoomProvider
+        // @ts-ignore I have no idea what's causing this one
         connect={() =>
           client.joinOrCreate<HubRoomState>('hubs_room', { roomId: hubId })
         }
@@ -121,7 +116,7 @@ function RouteComponent() {
   );
 }
 
-function Loader() {
-  const { progress } = useProgress();
-  return <Html center>{progress} % loaded</Html>;
-}
+// function Loader() {
+//   const { progress } = useProgress();
+//   return <Html center>{progress} % loaded</Html>;
+// }

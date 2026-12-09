@@ -1,6 +1,5 @@
 import { schema, t } from '@colyseus/schema';
 import type { SchemaType } from '@colyseus/schema';
-import { stringToArray } from 'linkifyjs';
 
 export const Player = schema(
   {

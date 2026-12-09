@@ -1,3 +1,4 @@
+import { store } from '#/store/store';
 import { handleTextFieldBlur, handleTextFieldFocus } from '#/utils/focus-utils';
 import WarningIcon from '../icons/Warning.svg?react';
 import { memo } from 'react';
@@ -41,12 +42,24 @@ const TextInput = memo(function TextInput({
     e: FocusEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
     handleTextFieldFocus(e.target);
+
+    console.log('FOCUSED');
+    store.setState((state) => ({
+      ...state,
+      activity: { ...state.activity, chatActive: true },
+    }));
   };
 
   const handleBlur = (
     e: FocusEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
     handleTextFieldBlur();
+
+    store.setState((state) => ({
+      ...state,
+      activity: { ...state.activity, chatActive: false },
+    }));
+    console.log('BLURRED');
 
     if (onBlur) {
       onBlur(e);

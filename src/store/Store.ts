@@ -23,6 +23,7 @@ interface HubsStore {
     hasChangedNameOrPronouns: boolean;
     hasFoundFreeze: boolean;
     lastEnteredAt?: Date;
+    chatActive: boolean;
   };
   credentials: {
     email: string | null;
@@ -61,6 +62,7 @@ export const store = createStore<HubsStore>({
     hasAcceptedProfile: false,
     hasChangedNameOrPronouns: false,
     hasFoundFreeze: false,
+    chatActive: false,
   },
   credentials: { email: null, token: null },
   profile: {

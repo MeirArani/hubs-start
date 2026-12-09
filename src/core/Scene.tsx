@@ -1,21 +1,16 @@
 import PlayerController from '#/components/PlayerController';
-import { useGLTF } from '@react-three/drei';
-import {
-  createContext,
-  useEffect,
-  useRef,
-  useState,
-  type ReactNode,
-  type RefObject,
-} from 'react';
-import {
+import { PointerLockControls, useGLTF } from '@react-three/drei';
+import { createContext, useEffect, useRef, useState } from 'react';
+import type { ReactNode, RefObject } from 'react';
+import type {
   PerspectiveCamera as ThreePerspectiveCamera,
-  type Mesh,
-  type Object3D,
+  Mesh,
+  Object3D,
 } from 'three';
 import { Pathfinding } from 'three-pathfinding';
-import { type ThreeEvent } from '@react-three/fiber';
-import Waypoint, { type WaypointData } from '#/components/Waypoint';
+import type { ThreeEvent } from '@react-three/fiber';
+import Waypoint from '#/components/Waypoint';
+import type { WaypointData } from '#/components/Waypoint';
 import HoverMenu from '#/components/HoverMenu';
 import { useRoom, useRoomState, useSessionEntity } from '#/routes/$hubId';
 import type { Player } from '../../server/src/rooms/schema/HubRoomState';
@@ -23,6 +18,8 @@ import { getSchemaInstance } from '@colyseus/react';
 import { RemoteAvatar } from '#/components/bitecs/component-defs';
 import RemotePlayer from '#/components/RemotePlayer';
 import { Callbacks } from '@colyseus/sdk';
+import { useSelector } from '@tanstack/react-store';
+import { store } from '#/store/store';
 
 export interface SceneProps {
   children?: ReactNode;
@@ -55,11 +52,11 @@ export default function Scene({ children, src }: SceneProps) {
   const { room } = useRoom();
   console.log('Room re-render');
   const me = useRef<string>(null);
-  const remotePlayers: string[] = [];
+  const remotePlayers: Array<string> = [];
 
-  const playerIDs: string[] = useRoomState(
+  const playerIDs: Array<string> = useRoomState(
     (state) => state.playerIds,
-  ) as string[];
+  ) as Array<string>;
   playerIDs?.forEach((id) => {
     if (id == room?.sessionId) {
       me.current = id;
