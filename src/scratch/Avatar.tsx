@@ -64,8 +64,6 @@ export function Avatar({
     state.playerMetadata.get(room.sessionId),
   );
 
-  console.log(useRoomState((state) => state.playerMetadata));
-
   const gltf = useGLTF('/avatar.glb');
   // Thanks to cloning being required, we have to do some sneaky stuff
   // Can't use the regular .clone() if there's a skinned mesh

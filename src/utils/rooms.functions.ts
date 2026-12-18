@@ -12,7 +12,6 @@ export const generateRoomName = () => {
   let id = '';
   for (let i = 0; i < RoomIdLength; i++) {
     const randIndex = Math.floor(Math.random() * validIdTokens.length);
-    console.log(randIndex);
     id = id.concat(validIdTokens[randIndex]);
   }
   return id;

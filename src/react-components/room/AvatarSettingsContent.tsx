@@ -125,7 +125,9 @@ export function AvatarSettingsContent({
           //     pronouns: pronounsInput,
           //   },
           // }));
-          navigate({ to: '/$hubId/audio' });
+          void navigate({
+            to: '/$hubId/audio',
+          });
         }}
       >
         {m['button.accept']()}

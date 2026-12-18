@@ -16,6 +16,7 @@ import { Physics } from '@react-three/rapier';
 import Scene from '#/scratch/Scene';
 import { client, RoomProvider } from '#/core/colyseus';
 import ConnectionManager from '#/components/ConnectionManager';
+import HubScene from '#/react-components/Hub';
 
 const HubSearchParams = z.object({
   hub_invite_id: z.string().optional().catch(''),
@@ -81,36 +82,25 @@ function RouteComponent() {
           client.joinOrCreate<HubRoomState>('hubs_room', { roomId: hubId })
         }
       >
-        <ConnectionManager>
-          <ThemeProvider>
-            <HubContext
-              value={{
-                hub,
-                hubChannel: new HubChannel('test'),
-                scene: null!,
-              }}
-            >
-              <div className="support-root"></div>
-              <Canvas
-                className="absolute top-0 left-0 w-full h-full"
-                id="three-canvas"
-              >
-                <Suspense>
-                  <Physics debug timeStep={1 / 30} paused>
-                    <Scene src="/ChaoSkyless.glb" />
-                  </Physics>
-                  <Environment preset="forest" />
-                  {/* <OrbitControls /> */}
-                </Suspense>
-              </Canvas>
+        {/* <ConnectionManager> */}
+        <ThemeProvider>
+          <HubContext
+            value={{
+              hub,
+              hubChannel: new HubChannel('test'),
+              scene: null!,
+            }}
+          >
+            <div className="support-root"></div>
+            <HubScene />
 
-              <div id="ui-root">
-                <UIRoot />
-              </div>
-              <div id="canvas-container"></div>
-            </HubContext>
-          </ThemeProvider>
-        </ConnectionManager>
+            <div id="ui-root">
+              <UIRoot />
+            </div>
+            <div id="canvas-container"></div>
+          </HubContext>
+        </ThemeProvider>
+        {/* </ConnectionManager> */}
       </RoomProvider>
     </ClientOnly>
   );

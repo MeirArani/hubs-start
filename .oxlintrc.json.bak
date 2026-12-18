@@ -144,6 +144,7 @@
       ],
       "rules": {
         "for-direction": "error",
+        "import/namespace": "allow",
         "no-async-promise-executor": "error",
         "no-case-declarations": "error",
         "no-class-assign": "error",

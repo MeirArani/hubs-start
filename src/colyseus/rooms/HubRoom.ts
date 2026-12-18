@@ -13,6 +13,7 @@ import { DEG2RAD } from 'three/src/math/MathUtils.js';
 import { Matrix4, Mesh, Quaternion, Vector3 } from 'three';
 import { DRACOLoader, GLTFLoader } from 'node-three-gltf';
 import { mergeVertices } from 'three-stdlib';
+import { db } from '../db.js';
 
 interface HubMetadata {
   roomId: string;
@@ -71,6 +72,9 @@ export class HubsRoom extends Room<{
       if (!playerMetadata) return;
       playerMetadata.displayName = data.displayName;
       playerMetadata.pronouns = data.pronouns;
+      db.drizzle
+        .insert(db.tables.users)
+        .values({ displayName: data.displayName, pronouns: data.pronouns });
     },
     sendChatMessage: (client: any, data: { body: string }) => {
       console.log(`User ${client.sessionId} sent message ${data.body}!`);

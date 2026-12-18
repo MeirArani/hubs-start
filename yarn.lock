@@ -585,7 +585,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@colyseus/auth@npm:0.18.x":
+"@colyseus/auth@npm:0.18.x, @colyseus/auth@npm:^0.18.4":
   version: 0.18.4
   resolution: "@colyseus/auth@npm:0.18.4"
   dependencies:
@@ -662,6 +662,26 @@ __metadata:
     zod:
       optional: true
   checksum: 10c0/f934318221961bc1109445c34c2c2eba3b312ef5bb00950bc4d4fec1fdbecf8146e28509067cc85ae11ea22c9d759fa5fcd71de94f2494afa16fe7550f6e0af6
+  languageName: node
+  linkType: hard
+
+"@colyseus/database@npm:^0.18.5":
+  version: 0.18.5
+  resolution: "@colyseus/database@npm:0.18.5"
+  dependencies:
+    "@standard-schema/spec": "npm:^1.0.0"
+    drizzle-orm: "npm:1.0.0-rc.2"
+  peerDependencies:
+    "@colyseus/auth": 0.18.x
+    "@colyseus/core": 0.18.x
+    "@electric-sql/pglite": ^0.4.5 || ^0.5.0
+    postgres: ^3.4.7
+  peerDependenciesMeta:
+    "@electric-sql/pglite":
+      optional: true
+    postgres:
+      optional: true
+  checksum: 10c0/dcf4502299150060895e928ba461b256d76e570431c57d9bd7e58a1b3b50c7a0ec2135d338ba8b5922efaf1f8cb6cbd4f8d61381badd10372d20d13bf5a28f2e
   languageName: node
   linkType: hard
 
@@ -1856,12 +1876,28 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@livekit/mutex@npm:1.1.1":
+  version: 1.1.1
+  resolution: "@livekit/mutex@npm:1.1.1"
+  checksum: 10c0/d4bb1bd34e20939dfc8af0ae10b86918f3944336d0236d219e80a8c554207e8bfaf21e86794f0c56d2c28b43d74ca966111172a95eacb0e12b72133dd184d49a
+  languageName: node
+  linkType: hard
+
 "@livekit/protocol@npm:1.54.1":
   version: 1.54.1
   resolution: "@livekit/protocol@npm:1.54.1"
   dependencies:
     "@bufbuild/protobuf": "npm:^1.10.0"
   checksum: 10c0/67b2f0f244d98f98cb7b607ded7088af1139fbdf8ebba8b8dcd9f268270550b46c8b08766a6ff86a57d3598ca6d29ffd65e650ad61e300337f4496594777854c
+  languageName: node
+  linkType: hard
+
+"@livekit/protocol@npm:1.56.0":
+  version: 1.56.0
+  resolution: "@livekit/protocol@npm:1.56.0"
+  dependencies:
+    "@bufbuild/protobuf": "npm:^1.10.0"
+  checksum: 10c0/b8cc3c43f9a602744ecd5312d40d5be2bb14b226a781ddee880f6a66d04bc65dde473ac4edba1e482b5adc80e7274d56de356a6bcf002008a0e4b4d036393933
   languageName: node
   linkType: hard
 
@@ -4816,6 +4852,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/sdp-transform@npm:^2.15.0":
+  version: 2.15.0
+  resolution: "@types/sdp-transform@npm:2.15.0"
+  checksum: 10c0/8740a51ef3478dcc560952d815edb650680f924e00fcb19eea74a8422640e9a1e18a63d9dda750576598cb1c15b8bb6a68bd5076a9e9ac170d828cb97fa1ff26
+  languageName: node
+  linkType: hard
+
 "@types/send@npm:*":
   version: 1.2.1
   resolution: "@types/send@npm:1.2.1"
@@ -6523,6 +6566,126 @@ __metadata:
   languageName: node
   linkType: hard
 
+"drizzle-orm@npm:1.0.0-rc.2":
+  version: 1.0.0-rc.2
+  resolution: "drizzle-orm@npm:1.0.0-rc.2"
+  peerDependencies:
+    "@aws-sdk/client-rds-data": ">=3"
+    "@cloudflare/workers-types": ">=4"
+    "@effect/sql-pg": ">=4.0.0-beta.58 || >=4.0.0"
+    "@electric-sql/pglite": ">=0.2.0"
+    "@libsql/client": ">=0.10.0"
+    "@libsql/client-wasm": ">=0.10.0"
+    "@neondatabase/serverless": ">=0.10.0"
+    "@op-engineering/op-sqlite": ">=2"
+    "@opentelemetry/api": ^1.4.1
+    "@planetscale/database": ">=1.13"
+    "@sinclair/typebox": ">=0.34.8"
+    "@sqlitecloud/drivers": ">=1.0.653"
+    "@tidbcloud/serverless": "*"
+    "@tursodatabase/database": ">=0.2.1"
+    "@tursodatabase/database-common": ">=0.2.1"
+    "@tursodatabase/database-wasm": ">=0.2.1"
+    "@types/better-sqlite3": "*"
+    "@types/mssql": ^9.1.4
+    "@types/pg": "*"
+    "@types/sql.js": "*"
+    "@upstash/redis": ">=1.34.7"
+    "@vercel/postgres": ">=0.8.0"
+    "@xata.io/client": "*"
+    arktype: ">=2.0.0"
+    better-sqlite3: ">=9.3.0"
+    bun-types: "*"
+    effect: ">=4.0.0-beta.58 || >=4.0.0"
+    expo-sqlite: ">=14.0.0"
+    mssql: ^11.0.1
+    mysql2: ">=2"
+    pg: ">=8"
+    postgres: ">=3"
+    sql.js: ">=1"
+    sqlite3: ">=5"
+    typebox: ">=1.0.0"
+    valibot: ">=1.0.0-beta.7"
+    zod: ^3.25.0 || ^4.0.0
+  peerDependenciesMeta:
+    "@aws-sdk/client-rds-data":
+      optional: true
+    "@cloudflare/workers-types":
+      optional: true
+    "@effect/sql-pg":
+      optional: true
+    "@electric-sql/pglite":
+      optional: true
+    "@libsql/client":
+      optional: true
+    "@libsql/client-wasm":
+      optional: true
+    "@neondatabase/serverless":
+      optional: true
+    "@op-engineering/op-sqlite":
+      optional: true
+    "@opentelemetry/api":
+      optional: true
+    "@planetscale/database":
+      optional: true
+    "@sinclair/typebox":
+      optional: true
+    "@sqlitecloud/drivers":
+      optional: true
+    "@tidbcloud/serverless":
+      optional: true
+    "@tursodatabase/database":
+      optional: true
+    "@tursodatabase/database-common":
+      optional: true
+    "@tursodatabase/database-wasm":
+      optional: true
+    "@types/better-sqlite3":
+      optional: true
+    "@types/mssql":
+      optional: true
+    "@types/pg":
+      optional: true
+    "@types/sql.js":
+      optional: true
+    "@upstash/redis":
+      optional: true
+    "@vercel/postgres":
+      optional: true
+    "@xata.io/client":
+      optional: true
+    arktype:
+      optional: true
+    better-sqlite3:
+      optional: true
+    bun-types:
+      optional: true
+    effect:
+      optional: true
+    expo-sqlite:
+      optional: true
+    mssql:
+      optional: true
+    mysql2:
+      optional: true
+    pg:
+      optional: true
+    postgres:
+      optional: true
+    sql.js:
+      optional: true
+    sqlite3:
+      optional: true
+    typebox:
+      optional: true
+    valibot:
+      optional: true
+    zod:
+      optional: true
+  checksum: 10c0/36953e3f0cd953e9c409b3756f77b7b9f373ab172d5bd0489196f4d579b3613ccea39cb6ba5ff65604d5cd9315a0e726ea7487ebf62b9cdacdb0593eb831005d
+  languageName: node
+  linkType: hard
+
 "dtype@npm:^2.0.0":
   version: 2.0.0
   resolution: "dtype@npm:2.0.0"
@@ -7646,6 +7809,8 @@ __metadata:
   dependencies:
     "@axa-ch/react-polymorphic-types": "npm:^1.4.2"
     "@babel/core": "npm:^8.0.0"
+    "@colyseus/auth": "npm:^0.18.4"
+    "@colyseus/database": "npm:^0.18.5"
     "@colyseus/react": "npm:^0.18.2"
     "@colyseus/sdk": "npm:^0.18.5"
     "@dimforge/rapier3d-compat": "npm:0.19.2"
@@ -7715,6 +7880,7 @@ __metadata:
     leva: "npm:^0.10.1"
     linkify-react: "npm:^4.3.3"
     linkifyjs: "npm:^4.3.3"
+    livekit-client: "npm:^2.26.3"
     livekit-server-sdk: "npm:^2.20.1"
     lodash-es: "npm:^4.18.1"
     lucide-react: "npm:^0.545.0"
@@ -8065,7 +8231,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"jose@npm:^6.0.12":
+"jose@npm:^6.0.12, jose@npm:^6.1.0":
   version: 6.3.1
   resolution: "jose@npm:6.3.1"
   checksum: 10c0/3d5389b9de826b1ec2a51677ba41b986f2c034ee5505c39290ba8d5f925c46cd23e563c1fee39891b129060aeea99102ffabb0ad37ab3510d48cdd28479c15df
@@ -8607,6 +8773,27 @@ __metadata:
   languageName: node
   linkType: hard
 
+"livekit-client@npm:^2.26.3":
+  version: 2.26.3
+  resolution: "livekit-client@npm:2.26.3"
+  dependencies:
+    "@livekit/mutex": "npm:1.1.1"
+    "@livekit/protocol": "npm:1.56.0"
+    "@types/sdp-transform": "npm:^2.15.0"
+    events: "npm:^3.3.0"
+    jose: "npm:^6.1.0"
+    loglevel: "npm:^1.9.2"
+    machina: "npm:^7.0.0"
+    sdp-transform: "npm:^2.15.0"
+    tslib: "npm:2.8.1"
+    typed-emitter: "npm:^2.1.0"
+    webrtc-adapter: "npm:9.0.6"
+  peerDependencies:
+    "@types/dom-mediacapture-record": ^1
+  checksum: 10c0/c18bf514f5d53d54e13f717ac1a272091c9ef86120ebbd26c074aa07825070e5577db5f62b1d53e3b17ee59c6b3ac1ac5a6534f2dcefca58c93dfb95c09e194c
+  languageName: node
+  linkType: hard
+
 "livekit-server-sdk@npm:^2.20.1":
   version: 2.20.1
   resolution: "livekit-server-sdk@npm:2.20.1"
@@ -8720,7 +8907,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"loglevel@npm:1.9.2":
+"loglevel@npm:1.9.2, loglevel@npm:^1.9.2":
   version: 1.9.2
   resolution: "loglevel@npm:1.9.2"
   checksum: 10c0/1e317fa4648fe0b4a4cffef6de037340592cee8547b07d4ce97a487abe9153e704b98451100c799b032c72bb89c9366d71c9fb8192ada8703269263ae77acdc7
@@ -8814,6 +9001,13 @@ __metadata:
     "@types/three": ">=0.134.0"
     three: ">=0.134.0"
   checksum: 10c0/fb61faac89567595f7e25f261f8a9750d0ced674fd16c77c6e486a0c4a00c572fa37969d613d017380f8ea4e8ff357d481dcd94240a104a7969bc7e95b9fe99e
+  languageName: node
+  linkType: hard
+
+"machina@npm:^7.0.0":
+  version: 7.0.1
+  resolution: "machina@npm:7.0.1"
+  checksum: 10c0/5f45806cd4dc2c89a760a7664947d381d337fcdbe4f3fde5dac784c3201db77961cebdea192cf14a4ea5a608d3d0e2b786a5dea40cfd4b44713cef02e687555d
   languageName: node
   linkType: hard
 
@@ -10454,7 +10648,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"rxjs@npm:7.8.2":
+"rxjs@npm:*, rxjs@npm:7.8.2":
   version: 7.8.2
   resolution: "rxjs@npm:7.8.2"
   dependencies:
@@ -10520,6 +10714,15 @@ __metadata:
   version: 6.0.2
   resolution: "screenfull@npm:6.0.2"
   checksum: 10c0/e4accdb10410aa506dc10b3aa55b05f96421da8559ca3594c44e2cb80174d3a01819ea2b0e815797e24843844599f27778daa69d53bdb007f6bbd77c94e50d0d
+  languageName: node
+  linkType: hard
+
+"sdp-transform@npm:^2.15.0":
+  version: 2.15.0
+  resolution: "sdp-transform@npm:2.15.0"
+  bin:
+    sdp-verify: checker.js
+  checksum: 10c0/96c060f113a3d5418defa168db609f7e23e5bd7954fa1cf7784f103dbe702e24d667e5310d2ac6d88abdb32322af83d6ebd0df08e07f4f172d5ed5888f921386
   languageName: node
   linkType: hard
 
@@ -11365,6 +11568,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"tslib@npm:2.8.1":
+  version: 2.8.1
+  resolution: "tslib@npm:2.8.1"
+  checksum: 10c0/9c4759110a19c53f992d9aae23aac5ced636e99887b51b9e61def52611732872ff7668757d4e4c61f19691e36f4da981cd9485e869b4a7408d689f6bf1f14e62
+  languageName: node
+  linkType: hard
+
 "tslib@npm:^2.0.3, tslib@npm:^2.1.0, tslib@npm:^2.4.0, tslib@npm:^2.8.1":
   version: 2.9.1
   resolution: "tslib@npm:2.9.1"
@@ -11457,6 +11667,18 @@ __metadata:
   version: 2.7.3
   resolution: "type@npm:2.7.3"
   checksum: 10c0/dec6902c2c42fcb86e3adf8cdabdf80e5ef9de280872b5fd547351e9cca2fe58dd2aa6d2547626ddff174145db272f62d95c7aa7038e27c11315657d781a688d
+  languageName: node
+  linkType: hard
+
+"typed-emitter@npm:^2.1.0":
+  version: 2.1.0
+  resolution: "typed-emitter@npm:2.1.0"
+  dependencies:
+    rxjs: "npm:*"
+  dependenciesMeta:
+    rxjs:
+      optional: true
+  checksum: 10c0/01fc354ba8e87bd39b1bf4fe1c96fe7ecff7fde83161003b0f8c7f4b285a368052e185ba655dd8c102c4445301b7a1e032c8972f181b440fc95bd810450f1314
   languageName: node
   linkType: hard
 
@@ -12243,7 +12465,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"webrtc-adapter@npm:^9.0.1":
+"webrtc-adapter@npm:9.0.6, webrtc-adapter@npm:^9.0.1":
   version: 9.0.6
   resolution: "webrtc-adapter@npm:9.0.6"
   dependencies:

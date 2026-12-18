@@ -4,9 +4,9 @@ import { AccessToken } from 'livekit-server-sdk';
 import type { AccessTokenOptions, VideoGrant } from 'livekit-server-sdk';
 import { z } from 'zod';
 
-const API_KEY = import.meta.env.LIVEKIT_API_KEY;
-const API_SECRET = import.meta.env.LIVEKIT_API_SECRET;
-const LIVEKIT_URL = import.meta.env.LIVEKIT_URL;
+const API_KEY = 'devkey';
+const API_SECRET = 'secret';
+const LIVEKIT_URL = 'http://127.0.0.1:7880';
 const COOKIE_KEY = 'random-participant-postfix';
 
 const connectionDetailsSchema = z.object({
@@ -32,6 +32,7 @@ export const Route = createFileRoute('/api/connection-details')({
         const { roomName, participantName, metadata } = result.data;
 
         let randomParticipantPostfix = request.headers.get(COOKIE_KEY);
+        console.log('user info', randomParticipantPostfix);
 
         if (!randomParticipantPostfix) {
           randomParticipantPostfix = randomString(4);

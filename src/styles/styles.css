@@ -1,7 +1,7 @@
-@import "@fontsource/poppins/400";
-@import "@fontsource/poppins/500";
-@import "@fontsource/poppins/700";
-@import "tailwindcss" source('../');
+@import '@fontsource/poppins/400';
+@import '@fontsource/poppins/500';
+@import '@fontsource/poppins/700';
+@import 'tailwindcss' source('../');
 
 @theme {
   --breakpoint-vr: 600px;
@@ -75,7 +75,6 @@
 
   --color-yellow: #ffc000;
 
-
   /* Brand Colors */
   --color-spoke-primary-color: #2f80ed;
   --color-twitter-primary-color: #6fc0fd;
@@ -89,17 +88,20 @@
   --color-discord-text3-color: rgb(127, 127, 127);
   --color-discord-text4-color: rgb(64, 64, 64);
 
-  --font-poppins: "Poppins";
-  --font-sans: "Poppins", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "Helvetica", "Arial", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
-  --font-mono: Consolas, "Andale Mono WT", "Andale Mono", "Lucida Console", "Lucida Sans Typewriter", "DejaVu Sans Mono",
-      "Bitstream Vera Sans Mono", "Liberation Mono", "Nimbus Mono L", Monaco, "Courier New", Courier, monospace;
-
-
+  --font-poppins: 'Poppins';
+  --font-sans:
+    'Poppins', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto',
+    'Helvetica', 'Arial', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    'Segoe UI Symbol';
+  --font-mono:
+    Consolas, 'Andale Mono WT', 'Andale Mono', 'Lucida Console',
+    'Lucida Sans Typewriter', 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono',
+    'Liberation Mono', 'Nimbus Mono L', Monaco, 'Courier New', Courier,
+    monospace;
 }
 
 @theme inline {
-
-/* Theme Colors */
+  /* Theme Colors */
   --color-text-primary: var(--color-black);
   --color-text-primary-hover: var(--color-black-hover);
   --color-text-primary-pressed: var(--color-black-pressed);
@@ -109,7 +111,6 @@
   --color-text-tertiary: var(--color-grey);
   --color-text-tertiary-hover: var(--color-grey-hover);
   --color-text-tertiary-pressed: var(--color-grey-pressed);
-
 
   --color-text4: var(--color-darkgrey);
   --color-text4-hover: var(--color-text4);
@@ -173,7 +174,11 @@
   --color-bg-gray: var(--color-lightgrey);
   --color-bg-darkgray: var(--color-grey);
 
-  --color-loading-screen-background: radial-gradient(50% 50% at 50% 50%, #ffffff 0%, #eeeeee 100%);
+  --color-loading-screen-background: radial-gradient(
+    50% 50% at 50% 50%,
+    #ffffff 0%,
+    #eeeeee 100%
+  );
 
   --color-border-primary: var(--color-lightgrey);
   --color-border-secondary: var(--color-grey);
@@ -247,122 +252,116 @@
   --color-tile-button-hover: var(--color-basic-hover);
   --color-tile-button-pressed: var(--color-basic-pressed);
   --color-tile-button-border: var(--color-basic-border);
-
 }
-
-
-
 
 /* Mozilla Lilypad compatible variables */
 @variant dark {
   /**
 PRIMARY INTERACTION
 **/
---color-interaction-primary: #5282ff;
---color-interaction-primary-hover: #7092e4;
---color-interaction-primary-active: #7092e4;
---color-interaction-primary-disabled: rgba(176, 176, 176, 0.5);
---color-interaction-primary-alt: #ffffff;
---color-interaction-primary-alt-hover: #e8effd;
---color-interaction-primary-alt-active: #cbd8f0;
---color-interaction-primary-alt-disabled: #e7e7e7;
+  --color-interaction-primary: #5282ff;
+  --color-interaction-primary-hover: #7092e4;
+  --color-interaction-primary-active: #7092e4;
+  --color-interaction-primary-disabled: rgba(176, 176, 176, 0.5);
+  --color-interaction-primary-alt: #ffffff;
+  --color-interaction-primary-alt-hover: #e8effd;
+  --color-interaction-primary-alt-active: #cbd8f0;
+  --color-interaction-primary-alt-disabled: #e7e7e7;
 
-/**
+  /**
 SECONDARY INTERACTION
 **/
---color-interaction-secondary: #696e79;
---color-interaction-secondary-hover: #515764;
---color-interaction-secondary-active: #515764;
---color-interaction-secondary-disabled: rgba(176, 176, 176, 0.5);
---color-interaction-secondary-alt: #ffffff;
---color-interaction-secondary-alt-hover: #e8e8e8;
---color-interaction-secondary-alt-active: #d9d9d9;
---color-interaction-secondary-alt-disabled: #e7e7e7;
+  --color-interaction-secondary: #696e79;
+  --color-interaction-secondary-hover: #515764;
+  --color-interaction-secondary-active: #515764;
+  --color-interaction-secondary-disabled: rgba(176, 176, 176, 0.5);
+  --color-interaction-secondary-alt: #ffffff;
+  --color-interaction-secondary-alt-hover: #e8e8e8;
+  --color-interaction-secondary-alt-active: #d9d9d9;
+  --color-interaction-secondary-alt-disabled: #e7e7e7;
 
-/**
+  /**
 SEMANTIC
 **/
---color-semantic-info: #0073bd;
---color-semantic-info-hover: #0061a1;
---color-semantic-info-active: #004e84;
---color-semantic-disabled: #6f6f6f;
---color-semantic-success: #0c884c;
---color-semantic-success-hover: #08743f;
---color-semantic-success-active: #045f33;
---color-semantic-success-disabled: #767676;
---color-semantic-warning: #a86500;
---color-semantic-warning-hover: #915200;
---color-semantic-warning-active: #783f00;
---color-semantic-warning-disabled: #747474;
---color-semantic-critical: #d32947;
---color-semantic-critical-hover: #de3a57;
---color-semantic-critical-active: #e84d68;
---color-semantic-critical-disabled: #6e6e6e;
---color-semantic-critical-alt: #f9e1e5;
---color-semantic-neutral: #222222;
---color-semantic-neutral-hover: #3a3a3a;
---color-semantic-neutral-active: #535353;
---color-semantic-neutral-disabled: #6e6e6e;
+  --color-semantic-info: #0073bd;
+  --color-semantic-info-hover: #0061a1;
+  --color-semantic-info-active: #004e84;
+  --color-semantic-disabled: #6f6f6f;
+  --color-semantic-success: #0c884c;
+  --color-semantic-success-hover: #08743f;
+  --color-semantic-success-active: #045f33;
+  --color-semantic-success-disabled: #767676;
+  --color-semantic-warning: #a86500;
+  --color-semantic-warning-hover: #915200;
+  --color-semantic-warning-active: #783f00;
+  --color-semantic-warning-disabled: #747474;
+  --color-semantic-critical: #d32947;
+  --color-semantic-critical-hover: #de3a57;
+  --color-semantic-critical-active: #e84d68;
+  --color-semantic-critical-disabled: #6e6e6e;
+  --color-semantic-critical-alt: #f9e1e5;
+  --color-semantic-neutral: #222222;
+  --color-semantic-neutral-hover: #3a3a3a;
+  --color-semantic-neutral-active: #535353;
+  --color-semantic-neutral-disabled: #6e6e6e;
 
-/**
+  /**
 TEXT
 **/
---color-text-main: #cdcdcd;
---color-text-subtle: #767676;
---color-text-reverse: #000000;
---color-text-reverse-subtle: #212121;
---color-text-disabled: #4a4a4a;
---color-text-info: #cdcdcd;
---color-text-success: #cdcdcd;
---color-text-warning: #cdcdcd;
---color-text-critical: #cdcdcd;
+  --color-text-main: #cdcdcd;
+  --color-text-subtle: #767676;
+  --color-text-reverse: #000000;
+  --color-text-reverse-subtle: #212121;
+  --color-text-disabled: #4a4a4a;
+  --color-text-info: #cdcdcd;
+  --color-text-success: #cdcdcd;
+  --color-text-warning: #cdcdcd;
+  --color-text-critical: #cdcdcd;
 
-/**
+  /**
 BORDER
 **/
---color-border-primary: #2d2d2d;
---color-border-secondary: #1a1a1a;
+  --color-border-primary: #2d2d2d;
+  --color-border-secondary: #1a1a1a;
 
-/**
+  /**
 NEUTRALS
 **/
---color-neutral-0: #1a1a1a;
---color-neutral-0-reverse: #ffffff;
---color-neutral-1: #262626;
---color-neutral-2: #2e2e2e;
---color-neutral-3: #363636;
+  --color-neutral-0: #1a1a1a;
+  --color-neutral-0-reverse: #ffffff;
+  --color-neutral-1: #262626;
+  --color-neutral-2: #2e2e2e;
+  --color-neutral-3: #363636;
 
-/**
+  /**
 STATUS
 **/
---color-status-ready: #7ed320;
---color-status-offline: #ada7a8;
---color-status-busy: #f19b53;
+  --color-status-ready: #7ed320;
+  --color-status-offline: #ada7a8;
+  --color-status-busy: #f19b53;
 
-/**
+  /**
 BACKGROUNDS
 **/
---color-background-overlay: rgba(23, 10, 122, 0.4);
---color-background-overlay-2: rgba(23, 10, 122, 0.6);
---color-background-subtle-callout: #e8effd;
---color-background-modal-overlay: rgba(0, 0, 0, 0.3);
---color-background-critical: #f9e1e5;
---color-background-neutral-0: #ffffff;
+  --color-background-overlay: rgba(23, 10, 122, 0.4);
+  --color-background-overlay-2: rgba(23, 10, 122, 0.6);
+  --color-background-subtle-callout: #e8effd;
+  --color-background-modal-overlay: rgba(0, 0, 0, 0.3);
+  --color-background-critical: #f9e1e5;
+  --color-background-neutral-0: #ffffff;
 
-/**
+  /**
 MENU
 **/
---color-interactions-menu: #ffffff;
---color-interactions-menu-hover: #2f2f2f;
---color-interactions-menu-inactive: #757575;
+  --color-interactions-menu: #ffffff;
+  --color-interactions-menu-hover: #2f2f2f;
+  --color-interactions-menu-inactive: #757575;
 
-/**
+  /**
 BRAND
 **/
---color-brand-cool: linear-gradient(90deg, #6ae1d9 0%, #9898ff 100%);
+  --color-brand-cool: linear-gradient(90deg, #6ae1d9 0%, #9898ff 100%);
 }
-
-
 
 html {
   height: 100%;
@@ -375,8 +374,6 @@ body {
   overscroll-behavior-y: none;
   color: var(--color-text-primary);
 }
-
-
 
 /**
  * https://css-tricks.com/inheriting-box-sizing-probably-slightly-better-best-practice/
@@ -400,9 +397,8 @@ html {
  * Removes the default spacing and border for appropriate elements.
  */
 
-
 button,
-[role="button"] {
+[role='button'] {
   cursor: pointer;
   user-select: none;
 }
@@ -410,7 +406,6 @@ button,
 table {
   border-collapse: collapse;
 }
-
 
 /**
  * Reset links to optimize for opt-in styling instead of
@@ -421,7 +416,6 @@ a {
   color: inherit;
   text-decoration: inherit;
 }
-
 
 /**
  * Monospace font stack: https://css-tricks.com/snippets/css/font-stacks/
@@ -476,7 +470,7 @@ label {
 }
 
 body :focus,
-[type="button"]:focus {
+[type='button']:focus {
   outline: none;
 }
 
@@ -494,10 +488,8 @@ button svg {
  * https://github.com/matthewhall/react-use-css-breakpoints
  */
 body::before {
-  @apply hidden content-["sm"] md:vr:content-["md"] lg:vr:content-["lg"] xl:vr:content-["xl"] 2xl:vr:content-["xxl"]
+  @apply hidden content-["sm"] md:vr:content-["md"] lg:vr:content-["lg"] xl:vr:content-["xl"] 2xl:vr:content-["xxl"];
 }
-
-
 
 /* // TODO: Add the rest of the base typography styles */
 
@@ -573,7 +565,206 @@ small {
   font-size: 0.8rem;
 }
 
+.dropdown-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  border: 1px solid var(--color-input-border);
+  border-radius: 8px;
+  color: var(--color-text-primary);
+  background-color: var(--color-input);
+  width: 100%;
+  max-width: 300px;
+  padding: 0 8px;
 
+  span {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  &:hover {
+    border-color: var(--color-input-border-hover);
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-within {
+    border-color: var(--color-input-outline);
+    box-shadow: 0 0 0 2px var(--color-input-outline);
+  }
+
+  svg {
+    color: var(--color-text-primary);
+  }
+}
+
+.lk-prejoin {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem;
+  gap: 1rem;
+  margin-inline: auto;
+  background-color: var(--lk-bg);
+  width: min(100%, 480px);
+  align-items: stretch;
+  line-height: var(--lk-line-height);
+}
+
+.lk-prejoin .lk-button-group-container {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 1rem;
+}
+
+.lk-prejoin .lk-button-group-container > .lk-button-group > .lk-button {
+  justify-content: left;
+}
+
+.lk-prejoin .lk-button-group-container > .lk-button-group {
+  width: 50%;
+}
+.lk-button-group {
+  display: inline-flex;
+  align-items: stretch;
+  height: 100%;
+}
+
+.lk-prejoin
+  .lk-button-group-container
+  > .lk-button-group
+  > .lk-button:first-child {
+  width: 100%;
+}
+.lk-prejoin .lk-button-group-container > .lk-button-group > .lk-button {
+  justify-content: left;
+}
+.lk-button-group > .lk-button:first-child,
+.lk-button-group > .lk-chat-toggle:first-child,
+.lk-button-group > .lk-disconnect-button:first-child,
+.lk-button-group > .lk-start-audio-button:first-child {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.lk-button[aria-pressed='true'],
+[aria-pressed='true'].lk-chat-toggle,
+[aria-pressed='true'].lk-disconnect-button,
+[aria-pressed='true'].lk-start-audio-button {
+  background-color: var(--lk-control-active-bg);
+}
+.lk-button,
+.lk-chat-toggle,
+.lk-disconnect-button,
+.lk-start-audio-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1rem;
+  color: var(--lk-control-fg);
+  background-image: none;
+  background-color: var(--lk-control-bg);
+  border: 0;
+  border-radius: var(--lk-border-radius);
+  cursor: pointer;
+  white-space: nowrap;
+  font-size: inherit;
+  line-height: inherit;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+
+.lk-button-group-menu {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.lk-button-group-menu > .lk-button::after,
+.lk-button-group-menu > .lk-chat-toggle::after,
+.lk-button-group-menu > .lk-disconnect-button::after,
+.lk-button-group-menu > .lk-start-audio-button::after {
+  margin-left: 0;
+}
+.lk-button-menu::after {
+  display: inline-block;
+  content: '';
+  width: 0.5em;
+  height: 0.5em;
+  margin-top: -0.25rem;
+  margin-left: 0.5rem;
+  border-left: 0.125em solid;
+
+  border-bottom: 0.125em solid;
+
+  transform: rotate(-45deg);
+  transform-origin: center center;
+}
+
+.lk-device-menu {
+  width: max-content;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  min-width: 10rem;
+  padding: 0.5rem;
+  margin-bottom: 0.25rem;
+  white-space: nowrap;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border-primary);
+  border-radius: 0.75rem;
+  box-shadow: var(--shadow-md);
+}
+
+[data-lk-theme] .lk-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lk-device-menu {
+  white-space: nowrap;
+}
+
+.lk-media-device-select [data-lk-active='true'] > .lk-button {
+  color: var(--lk-accent-fg);
+  background-color: var(--color-accent1);
+}
+.lk-media-device-select li > .lk-button {
+  width: 100%;
+  justify-content: start;
+  padding-block: 0.5rem;
+}
+.lk-button,
+.lk-chat-toggle,
+.lk-disconnect-button,
+.lk-start-audio-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1rem;
+  color: var(--lk-control-fg);
+  background-image: none;
+  background-color: var(--lk-control);
+  border: 0;
+  border-radius: var(--lk-border-radius);
+  cursor: pointer;
+  white-space: nowrap;
+  font-size: inherit;
+  line-height: inherit;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
 
 @custom-variant popover-bottom (&[data-popper-placement^="bottom"]);
 @custom-variant popover-top (&[data-popper-placement^="top"]);

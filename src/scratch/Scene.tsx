@@ -23,9 +23,6 @@ import { useCharacterController } from '#/hooks/useCharacterController';
 import { applyInput } from '../../server/src/shared/sim';
 import type { AvatarCommand } from '../../server/src/shared/sim';
 import AvatarManager from './AvatarManager';
-import { useSelector } from '@tanstack/react-store';
-import { store } from '#/store/store';
-import { PointerLockControls } from '@react-three/drei';
 
 const mat = new Matrix4();
 const pos = new Vector3();

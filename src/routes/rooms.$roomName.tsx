@@ -1,3 +1,4 @@
+import AudioClient from '#/components/AudioClientImpl';
 import { createFileRoute } from '@tanstack/react-router';
 
 export const Route = createFileRoute('/rooms/$roomName')({
@@ -6,5 +7,5 @@ export const Route = createFileRoute('/rooms/$roomName')({
 
 function RouteComponent() {
   const { roomName } = Route.useParams();
-  return <div>Hello "/rooms/{roomName}"!</div>;
+  return <AudioClient roomName={roomName} />;
 }

@@ -26,6 +26,8 @@
     "prepare": "vp config"
   },
   "dependencies": {
+    "@colyseus/auth": "^0.18.4",
+    "@colyseus/database": "^0.18.5",
     "@colyseus/react": "^0.18.2",
     "@colyseus/sdk": "^0.18.5",
     "@dimforge/rapier3d-compat": "0.19.2",
@@ -73,6 +75,7 @@
     "leva": "^0.10.1",
     "linkify-react": "^4.3.3",
     "linkifyjs": "^4.3.3",
+    "livekit-client": "^2.26.3",
     "livekit-server-sdk": "^2.20.1",
     "lodash-es": "^4.18.1",
     "lucide-react": "^0.545.0",
