@@ -1,11 +1,5 @@
-import {
-  createContext,
-  useContext,
-  useState,
-  type Dispatch,
-  type ReactNode,
-  type SetStateAction,
-} from 'react';
+import { createContext, useContext, useState } from 'react';
+import type { Dispatch, ReactNode, SetStateAction } from 'react';
 import MoreIcon from '../icons/More.svg?react';
 import Popover from '../popover/Popover';
 import ToolbarButton from '../input/ToolbarButton';
@@ -97,7 +91,7 @@ function MoreMenuGroup({ group, closePopover }: MoreMenuGroupProps) {
 }
 
 interface MoreMenuPopoverContentProps {
-  menu: (MoreMenuGroup & { id: string })[];
+  menu: Array<MoreMenuGroup & { id: string }>;
   closePopover: () => void;
 }
 
@@ -138,7 +132,7 @@ export function MoreMenuContextProvider({
 }
 
 interface MoreMenuPopoverButtonProps {
-  menu: (MoreMenuGroup & { id: string })[];
+  menu: Array<MoreMenuGroup & { id: string }>;
 }
 
 export function MoreMenuPopoverButton({ menu }: MoreMenuPopoverButtonProps) {

@@ -1,14 +1,8 @@
-import {
-  useEffect,
-  useRef,
-  useState,
-  type ReactNode,
-  type RefObject,
-} from 'react';
+import { useEffect, useRef, useState } from 'react';
+import type { ReactNode, RefObject } from 'react';
 
 // import '@/styles/sass/room/RoomLayout.module.scss';
 import { Toolbar } from '../layout/Toolbar';
-import type { Scene } from 'aframe';
 import { useResizeViewport } from './hooks/useResizeViewport';
 
 export function RoomLayout({
@@ -24,7 +18,6 @@ export function RoomLayout({
   viewport,
   objectFocused,
   streaming,
-  scene,
   ...rest
 }: {
   className?: string;
@@ -39,11 +32,10 @@ export function RoomLayout({
   viewport?: ReactNode;
   objectFocused?: boolean;
   streaming?: boolean;
-  scene: Scene;
 }) {
   const viewportRef = useRef<HTMLDivElement>(null);
   const moreMenu = useState(false);
-  useResizeViewport(viewportRef, scene);
+  useResizeViewport(viewportRef);
   return (
     <div
       className={`relative grid w-full h-full overflow-hidden pointer-events-none grid-cols-[[main]_auto_[sidebar]_minmax(0,min-content)] grid-rows-[[viewport]_auto_[toolbar]_min-content] ${objectFocused ? '[&>.toolbar]:hidden [&>.sidebar]:hidden' : ''} ${className}`}

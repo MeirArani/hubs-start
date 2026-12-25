@@ -1,8 +1,6 @@
 import { configs } from '#/core/configs';
 import { useSelector } from '@tanstack/react-store';
-import { useCallback, useContext, useEffect, useState } from 'react';
-import { useInviteUrl } from './hooks/useInviteUrl';
-import { HubContext } from '../context/HubsContext';
+import { useCallback, useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import Sidebar from '../sidebar/Sidebar';
 import { m } from '#/paraglide/messages';
@@ -21,56 +19,37 @@ import { canShare } from '#/utils/share';
 import ShareIcon from '../icons/Share.svg?react';
 import { getLocale } from '#/paraglide/runtime';
 import Checkbox from '../input/Checkbox';
-import { InviteLinkInputField } from './InviteLinkInputField';
 import { SceneInfo } from './RoomSidebar';
-import type { Hub } from '#/core/hub';
-
-const NotifiablePermissions = ['text_chat', 'voice_chat'] as const;
+import { store } from '#/store/store';
+import type { Hub } from '#/store/store';
 
 export interface RoomSettingsSidebarProps {
-  onChangeScene?: () => void;
+  hub: Hub;
   onClose?: () => void;
   showBackButton?: boolean;
 }
 
 export default function RoomSettingsSidebar({
+  hub,
   showBackButton,
-  onChangeScene,
   onClose,
 }: RoomSettingsSidebarProps) {
-  const { hub, hubChannel } = useContext(HubContext);
   const maxRoomSize = useSelector(
     configs,
     (state) => state.appConfig.features.maxRoomSize,
   );
-  const { fetchingInvite, inviteUrl, revokeInvite } = useInviteUrl({
-    hubChannel,
-  });
+  // const { fetchingInvite, inviteUrl, revokeInvite } = useInviteUrl({
+  //   hubChannel,
+  // });
 
   const locale = getLocale();
 
   // TODO: Apply Room Setting changes
-  const applyChanges = useCallback(
-    (settings: Hub) => {
-      hubChannel.updateHub(settings);
-      if (onClose) onClose();
+  const applyChanges = useCallback((_settings: Hub) => {}, [onClose]);
 
-      NotifiablePermissions.forEach((perm) => {
-        if (
-          window.APP.member_permissions[perm] !==
-          settings.member_permissions[perm]
-        ) {
-          hubChannel.sendMessage(
-            {
-              permission: perm,
-              status: settings.member_permissions[perm],
-            },
-            'permission',
-          );
-        }
-      });
-    },
-    [hubChannel, onClose],
+  const updateHubPromotion = useSelector(
+    store,
+    (state) => state.permissions.update_hub_promotion,
   );
 
   const {
@@ -82,14 +61,15 @@ export default function RoomSettingsSidebar({
   } = useForm<Hub>({ defaultValues: hub });
 
   const entryMode = watch('entry_mode');
-  const spawnAndMoveMedia = watch('member_permissions.spawn_and_move_media');
+  const spawnAndMoveMedia = watch('permissions.spawn_and_move_media');
 
   const [isShareInEnglish, setIsShareInEnglish] = useState(false);
 
   useEffect(() => {
+    // oxlint-disable-next-line typescript/no-unnecessary-condition
     if (!spawnAndMoveMedia) {
-      setValue('member_permissions.spawn_camera', false, { shouldDirty: true });
-      setValue('member_permissions.pin_objects', false, { shouldDirty: true });
+      setValue('permissions.spawn_camera', false, { shouldDirty: true });
+      setValue('permissions.pin_objects', false, { shouldDirty: true });
     }
   }, [spawnAndMoveMedia, setValue]);
 
@@ -111,13 +91,7 @@ export default function RoomSettingsSidebar({
         onSubmit={handleSubmit(applyChanges)}
         className="*:max-w-full"
       >
-        {hub.scene && (
-          <SceneInfo
-            scene={hub.scene}
-            canChangeScene
-            onChangeScene={() => {}}
-          />
-        )}
+        <SceneInfo scene={hub.scene} canChangeScene onChangeScene={() => {}} />
         <TextInputField
           type="text"
           required
@@ -126,7 +100,7 @@ export default function RoomSettingsSidebar({
           minLength={1}
           maxLength={64}
           label={m['room-settings-sidebar.name']()}
-          error={errors?.name?.message}
+          error={errors.name?.message}
           fullWidth
           {...register('name')}
         />
@@ -135,7 +109,7 @@ export default function RoomSettingsSidebar({
           placeholder={m['room-settings-sidebar.description-placeholder']()}
           label={m['room-settings-sidebar.description']()}
           minRows={3}
-          error={errors?.description?.message}
+          error={errors.description?.message}
           fullWidth
           {...register('description')}
         />
@@ -145,7 +119,7 @@ export default function RoomSettingsSidebar({
           max={maxRoomSize}
           placeholder={m['room-settings-sidebar.room-size-placeholder']()}
           label={m['room-settings-sidebar.room-size']()}
-          error={errors?.room_size?.message}
+          error={errors.room_size?.message}
           fullWidth
           {...register('room_size')}
         />
@@ -159,14 +133,14 @@ export default function RoomSettingsSidebar({
             description={m[
               'room-settings-sidebar.access-shared-link-description'
             ]()}
-            error={errors?.entry_mode?.message}
+            error={errors.entry_mode?.message}
             {...register('entry_mode')}
           />
           <RadioInputOption
             value="invite"
             label={m['room-settings-sidebar.access-invite']()}
             description={m['room-settings-sidebar.access-invite-description']()}
-            error={errors?.entry_mode?.message}
+            error={errors.entry_mode?.message}
             {...register('entry_mode')}
           />
         </RadioInputField>
@@ -189,14 +163,14 @@ export default function RoomSettingsSidebar({
                 )}
               </>
             )}
-            <InviteLinkInputField
+            {/* <InviteLinkInputField
               fetchingInvite={fetchingInvite}
               inviteUrl={inviteUrl}
               onRevokeInvite={revokeInvite}
-            />
+            /> */}
           </>
         )}
-        {hubChannel.can('update_hub_promotion') && (
+        {updateHubPromotion && (
           <ToggleInput
             label={m['room-settings-sidebar.access-public']()}
             description={m['room-settings-sidebar.access-public-description']()}
@@ -207,52 +181,40 @@ export default function RoomSettingsSidebar({
           <div className="ml-5 *:mt-3 last:mr-0">
             <ToggleInput
               label={m['room-settings-sidebar.voice-chat']()}
-              {...register('member_permissions.voice_chat')}
+              {...register('permissions.voice_chat')}
               onClick={() => {}}
             />
             <ToggleInput
               label={m['room-settings-sidebar.text-chat']()}
-              {...register('member_permissions.text_chat')}
+              {...register('permissions.text_chat')}
             />
             <ToggleInput
               label={m['room-settings-sidebar.spawn-and-move-media']()}
-              {...register('member_permissions.spawn_and_move_media')}
+              {...register('permissions.spawn_and_move_media')}
             />
             <div className="ml-5 *:mt-3 last:mr-0">
               <ToggleInput
                 label={m['room-settings-sidebar.spawn-camera']()}
-                {...register('member_permissions.spawn_camera')}
+                {...register('permissions.spawn_camera')}
               />
               <ToggleInput
                 label={m['room-settings-sidebar.pin-objects']()}
-                {...register('member_permissions.pin_objects')}
+                {...register('permissions.pin_objects')}
               />
             </div>
             <ToggleInput
               label={m['room-settings-sidebar.spawn-drawing']()}
-              {...register('member_permissions.spawn_drawing')}
+              {...register('permissions.spawn_drawing')}
             />
             <ToggleInput
               label={m['room-settings-sidebar.spawn-emoji']()}
-              {...register('member_permissions.spawn_emoji')}
+              {...register('permissions.spawn_emoji')}
             />
             <ToggleInput
               label={m['room-settings-sidebar.fly']()}
-              {...register('member_permissions.fly')}
+              {...register('permissions.fly')}
             />
           </div>
-        </InputField>
-        <InputField
-          label={m['room-settings-sidebar.bitecs-client']()}
-          fullWidth
-        >
-          <ToggleInput
-            label={m['room-settings-sidebar.bitecs-client-activation']()}
-            description={m[
-              'room-settings-sidebar.bitecs-client-activation-description'
-            ]()}
-            {...register('user_data.hubs_use_bitecs_based_client')}
-          />
         </InputField>
         <ApplyButton type="submit" />
       </Column>

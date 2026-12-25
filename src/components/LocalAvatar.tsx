@@ -15,12 +15,7 @@ import {
   useGLTF,
   useKeyboardControls,
 } from '@react-three/drei';
-import {
-  usePredictLoop,
-  useRoom,
-  useRoomState,
-  useSessionEntity,
-} from '#/core/colyseus';
+import { usePredictLoop, useRoom, useRoomState } from '#/core/colyseus';
 import { useInputBuffer } from '@colyseus/react';
 import { SkeletonUtils } from 'three-stdlib';
 import type { InputHandle } from '@colyseus/sdk';
@@ -40,7 +35,7 @@ export interface AvatarProps {
   // userData: { username: string };
 }
 
-export function Avatar({
+export function LocalAvatar({
   input,
   collider,
   rb,
@@ -51,7 +46,6 @@ export function Avatar({
   const [, getKeyboardControls] = useKeyboardControls();
   const jumpBuffer = useInputBuffer();
   const { room } = useRoom();
-  if (!room) return <></>;
 
   const chatActive = useSelector(store, (state) => state.activity.chatActive);
   const acceptedProfile = useSelector(

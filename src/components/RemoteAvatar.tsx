@@ -6,16 +6,8 @@ import type { Group, Mesh, BufferGeometry, Material, SkinnedMesh } from 'three';
 import { useFrame } from '@react-three/fiber';
 import type { ThreeElements } from '@react-three/fiber';
 import { Billboard, Text, useGLTF } from '@react-three/drei';
-import {
-  useEntityInstance,
-  usePredict,
-  useRoom,
-  useRoomState,
-} from '#/core/colyseus';
+import { useEntityInstance, usePredict, useRoomState } from '#/core/colyseus';
 import { SkeletonUtils } from 'three-stdlib';
-import { useSelector } from '@tanstack/react-store';
-import { store } from '#/store/store';
-import useSocket from '#/hooks/useSocket';
 
 export default function RemoteAvatar({
   playerId,
@@ -24,7 +16,11 @@ export default function RemoteAvatar({
   const me = useEntityInstance((state) => state.players.get(playerId)) as any;
   const metadata = useRoomState((state) => state.playerMetadata.get(playerId));
 
-  const characterRigidBody = useRef<RapierRigidBody>(null!);
+  if (metadata?.spectating) {
+    return <></>;
+  }
+
+  const characterRigidBody = useRef<RapierRigidBody>(null);
   const characterColliderRef = useRef<RapierCollider>(null!);
   const groupRef = useRef<Group>(null);
   const skin = useRef<Mesh<BufferGeometry, Material>>(null);
@@ -48,15 +44,6 @@ export default function RemoteAvatar({
     leftHand.position.x = 0.25;
     leftHand.position.y = -0.25;
   }
-
-  // useEffect(() => {
-  //   if (!predict) return;
-  //   if (!skin.current) return;
-  //   if (!characterRigidBody.current) return;
-  //   return () => {
-  //     predict.dispose();
-  //   };
-  // }, [predict]);
 
   useFrame(() => {
     if (!predict) return;

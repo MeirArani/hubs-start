@@ -99,6 +99,12 @@ export class HubsRoom extends Room<{
         console.log(`${msg.displayName}: ${msg.body} [${msg.timestamp}]`);
       });
     },
+    setSpectate: (client: any, data: { spectating: boolean }) => {
+      console.log(`Client ${client.sessionId} requested Spectate Mode`);
+      const playerMetadata = this.state.playerMetadata.get(client.sessionId);
+      if (!playerMetadata) return;
+      playerMetadata.spectating = data.spectating;
+    },
   };
 
   async onCreate(options: { roomId: string }) {

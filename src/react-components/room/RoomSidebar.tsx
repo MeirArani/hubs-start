@@ -1,5 +1,6 @@
-import type { Hub, HubScene } from '#/core/hub';
+// oxlint-disable typescript/no-unnecessary-condition
 import { m } from '#/paraglide/messages';
+import type { Hub, Scene } from '#/store/store';
 import type { Attribution } from '#/types/hubs';
 import Button from '../input/Button';
 import { CloseButton } from '../input/CloseButton';
@@ -51,28 +52,14 @@ function SceneAttribution({ attribution }: { attribution: Attribution }) {
   return null;
 }
 
-// To assist with content control, we avoid displaying scene links to users who are not the scene
-// creator, unless the scene is remixable or promotable.
-function allowDisplayOfSceneLink(accountId: string, scene: HubScene) {
-  return true;
-  //   return (
-  //     scene &&
-  //     ((accountId && scene.account_id === accountId) ||
-  //       scene.allow_promotion ||
-  //       scene.allow_remixing)
-  //   );
-}
-
 export interface SceneInfoProps {
-  accountId?: string;
+  scene: Scene;
   showAttributions?: boolean;
   canChangeScene?: boolean;
   onChangeScene?: () => void;
-  scene: HubScene;
 }
 
 export function SceneInfo({
-  accountId,
   scene,
   showAttributions,
   canChangeScene,
@@ -86,10 +73,8 @@ export function SceneInfo({
 
   if (!scene) return changeSceneButton;
 
-  const showSceneLink = accountId
-    ? allowDisplayOfSceneLink(accountId, scene)
-    : false;
-  const attributions: Attribution[] = scene.attributions?.content || [];
+  const showSceneLink = true;
+  const attributions: Array<Attribution> = scene.attributions?.content || [];
   const creator = scene.attributions?.creator || 'unknown';
 
   const filteredAttributionElements = attributions
@@ -140,8 +125,7 @@ export function SceneInfo({
 }
 
 export interface RoomSidebarProps {
-  room: Hub;
-  accountId: string;
+  hub: Hub;
   onClose: () => void;
   canEdit: boolean;
   onEdit: () => void;
@@ -149,8 +133,7 @@ export interface RoomSidebarProps {
 }
 
 export function RoomSidebar({
-  room,
-  accountId,
+  hub,
   onClose,
   canEdit,
   onEdit,
@@ -170,17 +153,16 @@ export function RoomSidebar({
     >
       <Column padding>
         <InputField label={m['room-sidebar.room-name']()}>
-          {room.name}
+          {hub.name}
         </InputField>
-        {room.description && (
+        {hub.description && (
           <InputField label={m['room-sidebar.room-description']()}>
-            {room.description}
+            {hub.description}
           </InputField>
         )}
-        {room.scene && (
+        {hub.scene && (
           <SceneInfo
-            accountId={accountId}
-            scene={room.scene}
+            scene={hub.scene}
             showAttributions
             canChangeScene={canEdit}
             onChangeScene={onChangeScene}

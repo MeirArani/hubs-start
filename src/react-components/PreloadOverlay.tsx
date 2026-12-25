@@ -1,16 +1,12 @@
 import Button from './input/Button';
 import { m } from '@/paraglide/messages.js';
 
-interface HubsScene {
-  screenshot_url: string;
-}
-
 export default function PreloadOverlay({
   hubName,
-  hubScene,
+  screenshot_url,
 }: {
   hubName?: string;
-  hubScene?: HubsScene;
+  screenshot_url: string;
   baseUrl?: URL;
   onLoadClicked?: () => void;
 }) {
@@ -18,9 +14,7 @@ export default function PreloadOverlay({
   return (
     <div className="treatment">
       <div className="screenshot">
-        {hubScene && (
-          <img className="screenshot" src={hubScene.screenshot_url} />
-        )}
+        <img className="screenshot" src={screenshot_url} />
       </div>
       <a href="/" target="_blank" rel="noopener noreferrer" className="logo">
         <img

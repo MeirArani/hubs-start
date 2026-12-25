@@ -17,7 +17,7 @@ export interface HubScene {
   allow_remixing: boolean;
   attribution?: string;
   attributions?: {
-    content: Attribution[];
+    content: Array<Attribution>;
     creator: string;
   };
   description?: string;
@@ -46,11 +46,11 @@ export type Hub = {
   port: number;
   room_size: number;
   slug?: string;
-  topics: {
+  topics: Array<{
     assets: { asset_type: string; src: string }[];
     janus_room_id: number;
     topic_id: string;
-  }[];
+  }>;
   turn: TurnInfo;
   scene?: HubScene;
   embed_token?: string;
@@ -65,7 +65,7 @@ type TurnInfoEnabled = {
   enabled: true;
   username: string;
   credential: string;
-  transports: { port: number }[];
+  transports: Array<{ port: number }>;
 };
 
 type TurnInfoDisabled = {
@@ -76,7 +76,7 @@ export type TurnInfo = TurnInfoEnabled | TurnInfoDisabled;
 
 interface HubJoinData {
   hub_requires_oauth: boolean;
-  hubs: Hub[];
+  hubs: Array<Hub>;
   perms_token: string;
   session_id: string;
   session_token: string;

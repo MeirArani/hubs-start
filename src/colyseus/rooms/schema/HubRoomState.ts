@@ -25,6 +25,7 @@ export const PlayerMetadata = schema(
   {
     displayName: t.string().default('guest'),
     pronouns: t.string(),
+    spectating: t.boolean().default(false),
   },
   'PlayerMetadata',
 );

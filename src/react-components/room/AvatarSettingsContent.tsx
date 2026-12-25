@@ -1,20 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
-import type {
-  ReactNode,
-  RefObject,
-  SubmitEvent,
-  SubmitEventHandler,
-} from 'react';
+import { useRef, useState } from 'react';
+import type { ReactNode, SubmitEvent } from 'react';
 import { Column } from '../layout/Column';
 import type { ColumnProps } from '../layout/Column';
 import TextInputField from '../input/TextInputField';
 import { m } from '#/paraglide/messages';
 import Button from '../input/Button';
-import { useSelector } from '@tanstack/react-store';
 import { store } from '#/store/store';
-import { preventOverflow } from '@popperjs/core';
 import { getRouteApi } from '@tanstack/react-router';
-import { useRoom, useSessionEntity } from '#/core/colyseus';
+import { useRoom } from '#/core/colyseus';
 
 export interface AvatarSettingsContentProps extends Omit<
   ColumnProps,
@@ -41,32 +34,15 @@ export function AvatarSettingsContent({
   const pronounsInputRef = useRef<HTMLInputElement>(null);
   const [displayNameInput, setDisplayNameInput] = useState('');
   const [pronounsInput, setPronounsInput] = useState('');
-  const { displayName, avatarId, pronouns } = useSelector(
-    store,
-    (state) => state.profile,
-  );
-
-  useEffect(() => {
-    // this.scene.addEventListener("action_selected_media_result_entry", this.setAvatarFromMediaResult);
-
-    // This handles editing avatars in the entry_step, since this component remains mounted with the same avatarId
-    // this.scene.addEventListener("action_avatar_saved", this.refetchAvatar);
-    // this.refetchAvatar();
-    return () => {};
-  });
-
-  useEffect(() => {
-    //refetchAvatar()
-  }, [avatarId]);
 
   const saveStateAndFinish = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     // REIMP: activity.hasChangedNameOrPronouns
-    store.setState((prev) => ({
-      ...prev,
-      activity: { ...prev.activity, hasAcceptedProfile: true },
-    }));
+    // store.setState((prev) => ({
+    //   ...prev,
+    //   activity: { ...prev.activity, hasAcceptedProfile: true },
+    // }));
   };
 
   return (
@@ -116,15 +92,10 @@ export function AvatarSettingsContent({
         onClick={() => {
           if (room)
             room.send('setDisplayName', { displayName: displayNameInput });
-          // store.setState((prev) => ({
-          //   ...prev,
-          //   profile: {
-          //     ...prev.profile,
-          //     avatarId: room?.sessionId,
-          //     displayName: displayNameInput,
-          //     pronouns: pronounsInput,
-          //   },
-          // }));
+          store.setState((prev) => ({
+            ...prev,
+            activity: { ...prev.activity, hasAcceptedProfile: true },
+          }));
           void navigate({
             to: '/$hubId/audio',
           });

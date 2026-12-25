@@ -1,4 +1,3 @@
-import type { Scene } from 'aframe';
 import React, {
   useContext,
   useState,
@@ -6,12 +5,9 @@ import React, {
   useCallback,
   useEffect,
 } from 'react';
-import type { ChangeEvent } from 'react';
 import { StartChatContext } from './StartChatContext';
 import { useRole } from './hooks/useRole';
 import { useMaintainScrollPosition } from '../misc/useMaintainScrollPosition';
-import { usePermissions } from './hooks/usePermissions';
-import { useRoomPermissions } from './hooks/useRoomPermissions';
 import { MaxMessageLength } from '#/utils/chat-message-utils';
 import {
   ChatInput,
@@ -19,7 +15,6 @@ import {
   ChatMessageGroup,
   ChatMessageList,
   ChatSidebar,
-  MessageAttachmentButton,
   PermissionMessageGroup,
   SendMessageButton,
   SpawnMessageButton,
@@ -27,10 +22,11 @@ import {
 } from './ChatSidebar';
 import { m } from '#/paraglide/messages';
 import { PermissionNotification } from './PermissionNotifications';
-import { useRoom, useRoomState } from '#/core/colyseus';
+import { useRoom } from '#/core/colyseus';
+import { useSelector } from '@tanstack/react-store';
+import { store } from '#/store/store';
 
 export interface ChatSidebarContainerProps {
-  scene: Scene;
   canSpawnMessages?: boolean;
   presences: unknown;
   occupantCount: number;
@@ -40,7 +36,6 @@ export interface ChatSidebarContainerProps {
 }
 
 export default function ChatSidebarContainer({
-  scene,
   canSpawnMessages,
   presences,
   occupantCount,
@@ -54,9 +49,12 @@ export default function ChatSidebarContainer({
     useMaintainScrollPosition(messageGroups);
   const [message, setMessage] = useState(initialValue || '');
   const [isCommand, setIsCommand] = useState(false);
-  const { textChat } = usePermissions();
+  const textChat = useSelector(store, (state) => state.permissions.text_chat);
   const isMod = useRole({ role: 'owner' });
-  const { textChat: textChatEnabled } = useRoomPermissions();
+  const textChatEnabled = useSelector(
+    store,
+    (state) => state.hub.permissions.text_chat,
+  );
   const typingTimeoutRef = useRef(0);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -101,11 +99,6 @@ export default function ChatSidebarContainer({
         }
       }
       clearTimeout(typingTimeoutRef.current);
-      typingTimeoutRef.current = window.setTimeout(
-        () => window.APP.hubChannel?.endTyping(),
-        500,
-      );
-      window.APP.hubChannel?.beginTyping();
     },
     [sendMessage, setMessage, onClose, textChat, isCommand],
   );
@@ -127,19 +120,6 @@ export default function ChatSidebarContainer({
     //spawnChatMessage(message);
     setMessage('');
   };
-
-  const onUploadAttachments = useCallback(
-    (e: ChangeEvent<HTMLInputElement>) => {
-      // TODO: Right now there's no way to upload files to the chat only.
-      // When we add the place menu whcih will have an explicit button for uploading files,
-      // should we make this attach button only upload to chat?
-      if (!e.target.files) return;
-      for (const file of e.target.files) {
-        scene.emit('add_media', file);
-      }
-    },
-    [scene],
-  );
 
   const onSelectEmoji = useCallback(
     ({
@@ -240,23 +220,17 @@ export default function ChatSidebarContainer({
         }
         afterInput={
           <>
-            {/* {!isMobile() && (
-              <EmojiPickerPopoverButton onSelectEmoji={onSelectEmoji} />
-            )} */}
-            {message.length === 0 && canSpawnMessages ? (
-              <MessageAttachmentButton onChange={onUploadAttachments} />
-            ) : (
-              <SendMessageButton
-                onClick={onSendMessage}
-                as={'button'}
-                disabled={isDisabled && isCommand}
-                title={
-                  isDisabled && !isCommand
-                    ? m['chat-sidebar-container.input-send-button.disabled']()
-                    : undefined
-                }
-              />
-            )}
+            <SendMessageButton
+              onClick={onSendMessage}
+              as={'button'}
+              disabled={isDisabled && isCommand}
+              title={
+                isDisabled && !isCommand
+                  ? m['chat-sidebar-container.input-send-button.disabled']()
+                  : undefined
+              }
+            />
+
             {canSpawnMessages && (
               <SpawnMessageButton
                 disabled={isDisabled}

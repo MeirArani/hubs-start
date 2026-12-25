@@ -272,7 +272,8 @@ export default function AudioSelector() {
           onClick={() => {
             store.setState((state) => ({
               ...state,
-              activity: { ...state.activity, hasAcceptedProfile: true },
+              activity: { ...state.activity, hasSetupAudio: true },
+              context: 'play',
             }));
             void navigate({ to: '/$hubId' });
           }}
